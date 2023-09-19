@@ -6,19 +6,31 @@ When you see a feature that you would like to implement, copy or take note of th
 * code snippets and where to find them in the source code, 
 * and in some cases, a link to the official RAP documentation for more information.
 
+:bulb: Take note that the links will always lead you to the RAP documentation for the latest release! You have to take into account the version of the system you have.
+
 Alternatively, you can search for an annotation here, get the search term, and use it to locate the UI feature in the app. If the annotation cannot be found, it could simply mean that it is not showcased in the current release.
 
 # Content
 - [General Features](#general-features)
+  - [Using IANA Timezones](#using-iana-timezones)
   - [Value Help](#value-help)
+    - [useForValidation](#useforvalidation)
   - [Feature Control](#feature-control)
     - [Static Feature Control](#static-feature-control)
     - [Dynamic Feature Control](#dynamic-feature-control)
   - [Actions](#actions)
+    - [Datafield ForAction](#datafield-foraction)
+    - [Datafield WithAction](#datafield-withaction)
     - [Value Help for action parameter](#value-help-for-action-parameter)
     - [Default Value for action parameter](#default-value-for-action-parameter)
     - [Label for Action Parameter](#label-for-action-parameter)
+    - [Using IANA Timezone in Action Parameter](#using-iana-timezone-in-action-parameter)
+    - [Mandatory Parameter](#mandatory-parameter)
   - [Recommended Data Types](#recommended-data-types)
+  - [Setting up QuickView](#setting-up-quickview)
+    - [QuickView with non-UUID key - NullValueIndicator](#quickview-with-non-uuid-key---nullvalueindicator)
+  - [Export List Report to PDF](#export-list-report-to-pdf)
+  - [Leading Entity](#leading-entity)
 - [List Report](#list-report)
   - [List Report - Header Area](#list-report---header-area)
     - [Define Filters](#define-filters)
@@ -29,7 +41,11 @@ Alternatively, you can search for an annotation here, get the search term, and u
   - [List Report - Content Area](#list-report---content-area)
     - [Configuring Tables](#configuring-tables)
       - [Actions - List](#actions---list)
+        - [Actions in Toolbar](#actions-in-toolbar)
+        - [Inline Actions in Line Item](#inline-actions-in-line-item)
+        - [Copy Action in Line Item](#copy-action-in-line-item)
         - [Navigation Button](#navigation-button)
+        - [Datafield WithAction in Line Item](#datafield-withaction-in-line-item)
       - [Presentation Variant - List Report](#presentation-variant---list-report)
       - [Selection Variant - List Report](#selection-variant---list-report)
       - [Selection Presentation Variant - List Report](#selection-presentation-variant---list-report)
@@ -41,7 +57,7 @@ Alternatively, you can search for an annotation here, get the search term, and u
         - [Bullet Micro Chart - Table](#bullet-micro-chart---table)
         - [Radial Micro Chart - Table](#radial-micro-chart---table)
       - [Adding a Contact Quick View to a Table](#adding-a-contact-quick-view-to-a-table)
-      - [Adding a Quick View Facet to a Table](#adding-a-quick-view-facet-to-a-table)
+      - [Adding a Quick View to a Table](#adding-a-quick-view-to-a-table)
       - [Adding Multiple Fields to one Column in a Table](#adding-multiple-fields-to-one-column-in-a-table)
       - [Adding Images to a Table](#adding-images-to-a-table)
       - [Adding Currency or UoM Fields to a Table](#adding-currency-or-uom-fields-to-a-table)
@@ -55,6 +71,13 @@ Alternatively, you can search for an annotation here, get the search term, and u
       - [Multi line Text](#multi-line-text)
       - [Collective Value Help](#collective-value-help)
     - [Side Effects](#side-effects)
+      - [Field affects field](#field-affects-field)
+      - [Field affects entity](#field-affects-entity)
+      - [Action affects field](#action-affects-field)
+      - [Action affects permission](#action-affects-permission)
+      - [Action affects entity](#action-affects-entity)
+      - [Determine action executed on field affects messages](#determine-action-executed-on-field-affects-messages)
+      - [Determine action executed on entity affects messages](#determine-action-executed-on-entity-affects-messages)
   - [Object Page - Header Area](#object-page---header-area)
     - [Title and Subtitle](#title-and-subtitle)
     - [Header Facets](#header-facets)
@@ -76,8 +99,11 @@ Alternatively, you can search for an annotation here, get the search term, and u
       - [Stacked Bar Micro Chart](#stacked-bar-micro-chart)
       - [Comparison Micro Chart](#comparison-micro-chart)
     - [Large Object/Stream Property](#large-objectstream-property)
-    - [Actions - Object Page](#actions---object-page)
+    - [Actions - Object Page Header Area](#actions---object-page-header-area)
+      - [Copy Action in Object Page](#copy-action-in-object-page)
+      - [Regular Actions](#regular-actions)
       - [Hide Standard Operations](#hide-standard-operations)
+      - [Datafield WithAction in Object Page](#datafield-withaction-in-object-page)
   - [Object Page - Content Area](#object-page---content-area)
     - [Object Page - Content Area - General Features](#object-page---content-area---general-features)
       - [Nested Tabs](#nested-tabs)
@@ -89,8 +115,13 @@ Alternatively, you can search for an annotation here, get the search term, and u
       - [Selection Variant - Object Page](#selection-variant---object-page)
       - [Selection Presentation  Variant - Object Page](#selection-presentation-variant---object-page)
       - [Connected Fields](#connected-fields)
+      - [Determining Actions](#determining-actions)
     - [Forms](#forms)
-      - [Form Actions and Navigation](#form-actions-and-navigation)
+      - [Actions in Section](#actions-in-section)
+      - [Inline Actions in Form](#inline-actions-in-form)
+      - [Form Navigation](#form-navigation)
+        - [Consumption.semanticObject](#consumptionsemanticobject)
+        - [UI Annotations for Semantic Object](#ui-annotations-for-semantic-object)
     - [Table](#table)
       - [Adding Titles to Object Page Tables](#adding-titles-to-object-page-tables)
       - [Action Overload in Object Page Tables](#action-overload-in-object-page-tables)
@@ -98,6 +129,122 @@ Alternatively, you can search for an annotation here, get the search term, and u
 
 
 # General Features
+
+## Using IANA Timezones
+
+*Search term:* `#IANATimezone`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone.jpg" title="IANA Timezone" />
+
+With the annotation `@Semantics.timeZone` you can convert a timezone to one specified according to the IANA standard. You are also able to assign this converted timezone to a timestamp (which has to be in the UTC format) so that the time will be interpreted in this timezone. The annotation to use is `@Semantics.timeZoneReference`.
+
+The conversion of the timezone is happening at the backend, while the timestamp conversion is done by the UI.
+
+This feature is also available for use with [action/function parameters](#using-iana-timezone-in-action-parameter).
+
+In the following example, changing the `SAPTimezone` field will also change `IANATimezone` and `IANATimestamp`, which are both shown in IANA standard and changing `Timestamp` will change `IANATimestamp` automatically. This is achieved via [side effect](#field-affects-field).
+
+> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+
+```
+// Search Term #IANATimezone
+@Consumption.valueHelpDefinition: [{ entity: { name: 'I_TimeZone', element: 'TimeZoneID' } }]
+SAPTimezone,
+
+@Semantics.timeZone: true
+SAPTimezone as IANATimezone,
+
+Timestamp,
+
+@Semantics.timeZoneReference: 'IANATimezone' 
+Timestamp as IANATimestamp,
+// End Search Term #IANATimezone
+```
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+// Search Term #IANATimezone
+@UI.facet: [
+  {
+    parentId   : 'Nested',
+    id         : 'TimeAndDate',
+    label      : 'Time and Date (#TimeAndDate)',
+    type       : #COLLECTION
+  },
+  // Search Term #IANATimezone
+  {
+    parentId   : 'TimeAndDate',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'TimezoneInput',
+    label      : 'SAP Timezone'
+  },
+  {
+    parentId   : 'TimeAndDate',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'TimezoneOutput',
+    label      : 'IANA Timezone'
+  }
+]
+
+@UI.fieldGroup: [
+  { 
+    qualifier: 'TimezoneInput', 
+    position: 10, 
+    label: 'SAP Timezone' 
+  },
+  {
+    qualifier: 'TimezoneInput',
+    dataAction: 'overwriteTimezone',
+    type: #FOR_ACTION,
+    emphasized: true,
+    label: 'Overwrite Timezone (#IANATimezoneAParameter)'
+  }
+]
+SAPTimezone;
+
+@UI.fieldGroup: [{ 
+  qualifier: 'TimezoneOutput', 
+  position: 10, 
+  label: 'IANA Timezone (#IANATimezone)' 
+}]
+IANATimezone;
+
+@UI.fieldGroup: [{ 
+  qualifier: 'TimezoneInput', 
+  position: 20
+}]
+Timestamp;
+
+@UI.fieldGroup: [{ 
+  qualifier: 'TimezoneOutput', 
+  position: 20,
+  label: 'IANA Timestamp (#IANATimezone)' 
+}]
+IANATimestamp;
+// End Search Term #IANATimezone
+```
+
+Side effects for timezone
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  side effects {
+    field SAPTimezone affects field IANATimestamp, field IANATimezone;
+    field Timestamp affects field IANATimestamp;
+  }
+}
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
 
 ## Value Help
 
@@ -114,10 +261,13 @@ Usage: **#Result**: The referenced element or parameter in `localElement` or `lo
 ```
 // Search Term #ValueHelps
 @Consumption.valueHelpDefinition: [
-  { entity: { name: '/DMO/FSA_I_Criticality', element: 'Code' },
+  { 
+    entity: { name: '/DMO/FSA_I_Criticality', element: 'Code' },
     additionalBinding: [{ element: 'Name', 
                           localElement: 'FieldWithCriticality', 
-                          usage: #RESULT }] }]
+                          usage: #RESULT }] 
+  }
+]
 CriticalityCode,
 ```
 
@@ -125,12 +275,15 @@ Usage: **#Filter**  : The value of the referenced element or parameter in `local
 
 ```
 // Search Term #DependentFilter
-@Consumption.valueHelpDefinition: [{ 
-   entity: { name: '/DMO/FSA_I_Contact', element: 'ID' },
-             label: 'Contacts',
-             additionalBinding: [{ element: 'Country',
-                                   localElement: 'Country',
-                                   usage: #FILTER }] }]
+@Consumption.valueHelpDefinition: [
+  { 
+    entity: { name: '/DMO/FSA_I_Contact', element: 'ID' },
+              label: 'Contacts',
+              additionalBinding: [{ element: 'Country',
+                                    localElement: 'Country',
+                                    usage: #FILTER }] 
+  }
+]
 ContactID,
 ```
 
@@ -188,7 +341,41 @@ define view entity /DMO/FSA_I_Criticality
 ...
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Providing Value Help](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/d270bf220c3545dfba267bb59ae9dd3d.html)
+More Information: [ABAP RESTful Application Programming Model - Providing Value Help](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/providing-value-help)
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+### useForValidation
+
+*Search term:* `#useForValidationVH`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/use_for_validation.jpg" title="Value Help as Input Validation" width="50%" height="50%" />
+
+To mark a value help as an input validator, one can use the keyword `useForValidation: true` in the annotation `@Consumption.valueHelpDefinition`. It can be annotated at a field, a CDS parameter or an action parameter. 
+
+It is good practice to use the keyword `qualifier` for every value help, even if the field only has one. If you have defined more than one value help at a field, `useForValidation` might not work correctly if you have forgotten to use qualifiers, as UI would not be able to determine which value help is to be used for validation.
+
+This keyword does not work for [collective value helps](#collective-value-help).
+
+:bulb: If you have a draft-enabled app, using this annotation prevents an invalid value from being saved to draft. A refresh of the page will clear the user input.
+
+:bulb: Another alternative to this annotation would be to use a drop down list with `@ObjectModel : { resultSet.sizeCategory: #XS }`, if there are not too many available choices. 
+
+> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+
+```
+// Search Term #useForValidationVH
+@Consumption.valueHelpDefinition: [{  entity: { name: 'I_RegionVH', element: 'Region' },
+                                      qualifier: 'RegionValueHelp', 
+                                      useForValidation: true, 
+                                      additionalBinding: [{ element: 'Country',
+                                                            localElement: 'Country' }] }]
+Region,
+```
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -230,7 +417,7 @@ There are 2 different types of readonly:
 
 `field ( mandatory ) Email;` means that the user must provide a value for the field `Email`. The annotation in $metadata is `<Annotation Term="SAP__common.FieldControl" EnumMember="SAP__common.FieldControlType/Mandatory"/>`.
 
-More Information: [ABAP RESTful Application Programming Model - Static Feature Control](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/eb060664a98c4275a3a4346d9c5b6707.html#static-feature-control)
+More Information: [ABAP RESTful Application Programming Model - Static Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#static-feature-control)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -250,7 +437,7 @@ Each field can have specific access restrictions, defined in the behaviour defin
 define behavior for /DMO/FSA_R_RootTP alias Root
 ...
 {
-  field ( features : instance ) TimesChildCreated, TotalPieces;
+  field ( features : instance ) TimesChildCreated;
 }
 ```
 
@@ -261,12 +448,11 @@ METHOD get_instance_features.
   result = VALUE #( FOR root IN roots
                       ( %tky = root-%tky
                         %field-TimesChildCreated        = if_abap_behv=>fc-f-read_only
-                        %field-TotalPieces              = if_abap_behv=>fc-f-read_only
                       ) ).
 ENDMETHOD.
 ```
 
-The fields are dynamically assigned the restriction read-only. The advantage of this is that user may not update the field from the UI, but your backend code can still use EML to modify the field.
+In this simple example, the field `TimesChildCreated` is dynamically assigned the restriction read-only.
 
 The annotation in $metadata is `<Annotation Term="SAP__common.FieldControl" Path="__FieldControl/TimesChildCreated"/>`.
 
@@ -313,13 +499,86 @@ ENDMETHOD.
 
 The delete operation and action `ChangeProgress` will be disabled if the fields `DeleteHidden` or `UpdateHidden` has boolean value abap_true, and vice-versa.
 
-More Information: [ABAP RESTful Application Programming Model - Dynamic Feature Control](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/eb060664a98c4275a3a4346d9c5b6707.html#dynamic-feature-control)
+More Information: [ABAP RESTful Application Programming Model - Dynamic Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#dynamic-feature-control)
 
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
 ## Actions
+
+### Datafield ForAction
+
+An action that is defined via Datafield ForAction is not tied to a specific data value. Therefore it is possible to assign the annotation to any arbitary element. Whether the action button is to be in the list report or object page, line item or section, this largely depends on the respective UI annotation you use. More examples are listed below in this guide, if you search for `action`.
+
+The keyword to use for this is `type: #FOR_ACTION` in `@UI.lineItem`, `@UI.fieldGroup`, etc.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.facet: [
+  // Search Term #OPForm
+  {
+    purpose    : #HEADER, // or #STANDARD,
+    label      : 'FieldGroup (#OPForm)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'OPForm',
+    id: 'SubSectionID'
+  }
+]
+
+@UI: {
+  lineItem: [
+    // Search Term #ActionInLineItem
+    {
+      type:#FOR_ACTION,
+      label: 'Change Criticality (#ActionInLineItem)',
+      dataAction: 'changeCriticality',
+      position: 10
+    }
+  ],
+  fieldGroup: [
+    // Search Term #ActionInSection
+    {
+      qualifier: 'OPForm',
+      dataAction: 'changeProgress',
+      type: #FOR_ACTION,
+      emphasized: true,
+      label: 'Change Progress (#ActionInSection)'
+    }
+  ]
+}
+LastChangedAt;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
+action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
+```
+
+More Information: [ABAP RESTful Application Programming Model - Actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/actions-764a55ef6a63467ea9ee8f8e5ac87329)
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+### Datafield WithAction
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+An action that is tied to a data value, which would be rendered as a hyperlink. Therefore it is crucial to specify the annotation at the desired element which has the data value. Whether the action button is to be in the list report or object page, line item or section, this largely depends on the respective UI annotation you use.
+
+The keyword to use for this is `type: #WITH_ACTION` in `@UI.lineItem`, `@UI.fieldGroup`, `@UI.identification`.
+
+More Information: 
+- [List Report - Content Area - Datafield WithAction in Line Item](#datafield-withaction-in-line-item)
+- [Object Page - Header Area - Datafield WithAction in Object Page](#datafield-withaction-in-object-page)
+
+:arrow_up_small: [Back to Content](#content)
+
+---
 
 ### Value Help for action parameter
 
@@ -363,6 +622,8 @@ criticality_code : abap.int4;
 
 ### Label for Action Parameter
 
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/data_element.jpg" title="Label from Data Element" />
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/action_param_label.jpg" title="Label for Action Parameter" />
@@ -385,6 +646,161 @@ Label from annotation:
 @EndUserText.label: 'Change Progress'
 progress : abap.int4;
 ```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+### Using IANA Timezone in Action Parameter
+
+*Search term:* `#IANATimezoneAParameter`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone_aparam.jpg" title="IANA Timezone in Action Parameter" />
+
+With the annotation `@Semantics.timeZone` you can convert a timezone to one specified according to the IANA standard. You are also able to assign this converted timezone to a timestamp (which has to be in the UTC format) so that the time will be interpreted in this timezone. The annotation to use is `@Semantics.timeZoneReference`.
+
+The conversion of the timezone is happening at the backend, while the timestamp conversion is done by the UI.
+
+This feature is also available for [general use](#using-iana-timezones).
+
+In the following example, the action `overwriteTimezone` expects a timezone input. Choosing a value using the value help will fill in the `IANA Timezone` as well. 
+
+> :information_source: Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
+
+```
+@EndUserText.label: 'Oerwrite Timezone parameter'
+define root abstract entity /DMO/FSA_D_OverwriteTimezoneP
+{
+  // Search Term #MandatoryParameter
+  @EndUserText.label: 'Timezone (#MandatoryParameter)'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_TimeZoneIANACodeMap', element: 'TimeZoneID' },
+                                       additionalBinding: [{ usage: #RESULT, localElement: 'iana_timezone', element: 'TimeZoneIANACode' }] }]
+  sap_timezone : tznzone;
+  
+  // Search Term #IANATimezoneAParameter
+  @Semantics.timeZone: true
+  @EndUserText.label: 'IANA timezone (#IANATimezoneAParameter)'
+  iana_timezone : tznzone;
+}
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  ...
+  action ( features : instance ) overwriteTimezone deep parameter /DMO/FSA_D_OverwriteTimezoneP;
+  ...
+}
+```
+
+> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+
+```
+// Search Term #IANATimezone
+@Consumption.valueHelpDefinition: [{ entity: { name: 'I_TimeZone', element: 'TimeZoneID' } }]
+SAPTimezone,
+```
+
+> :information_source: Source: Metadata Extention **/DMO/FSA_C_RootTP**
+
+```
+// Search Term #IANATimezone
+@UI.facet: [
+  {
+    parentId   : 'Nested',
+    id         : 'TimeAndDate',
+    label      : 'Time and Date (#TimeAndDate)',
+    type       : #COLLECTION
+  },
+  // Search Term #IANATimezone
+  {
+    parentId   : 'TimeAndDate',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'TimezoneInput',
+    label      : 'SAP Timezone'
+  }
+]
+
+@UI.fieldGroup: [
+  {
+    qualifier: 'TimezoneInput',
+    dataAction: 'overwriteTimezone',
+    type: #FOR_ACTION,
+    emphasized: true,
+    label: 'Overwrite Timezone (#IANATimezoneAParameter)'
+  }
+]
+SAPTimezone;
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+### Mandatory Parameter
+
+*Search term:* `#MandatoryParameter`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/mandatory_execute.jpg" title="Mandatory Action Parameter" />
+
+It is possible to define mandatory parameters for action/functions but to do this, you would need a behaviour definition for the abstract entity. This is typically a [deep parameter with a hierarchy structure](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/modeling-parameters-for-non-standard-operations#modeling-parameters) but instead of a true hierarchy with associations, we define the abstract entity as a flat structure.
+
+In this example, the field `sap_timezone` should be a mandatory parameter and will be marked with a red asterisk (*) . The keyword to use is `mandatory:execute`, to be marked at the field in the behaviour definition.
+
+> :information_source: Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
+
+```
+@EndUserText.label: 'Oerwrite Timezone parameter'
+define root abstract entity /DMO/FSA_D_OverwriteTimezoneP
+{
+  // Search Term #MandatoryParameter
+  @EndUserText.label: 'Timezone (#MandatoryParameter)'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_TimeZoneIANACodeMap', element: 'TimeZoneID' },
+                                        additionalBinding: [{ usage: #RESULT, localElement: 'iana_timezone', element: 'TimeZoneIANACode' }] }]
+  sap_timezone : tznzone;
+  
+  // Search Term #IANATimezoneAParameter
+  @Semantics.timeZone: true
+  @EndUserText.label: 'IANA timezone (#IANATimezoneAParameter)'
+  iana_timezone : tznzone;
+}
+```
+
+Important keywords for the behaviour definition are `abstract`, `with hierarchy;` and `with control`.
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_D_OverwriteTimezoneP**
+
+```
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for /DMO/FSA_D_OverwriteTimezoneP with control
+{
+  field (mandatory:execute) sap_timezone;
+}
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  ...
+  action ( features : instance ) overwriteTimezone deep parameter /DMO/FSA_D_OverwriteTimezoneP;
+  ...
+}
+```
+
+More information: [ABAP RESTful Application Programming Model - Modeling Parameters for Non-Standard Operations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/modeling-parameters-for-non-standard-operations#modeling-parameters)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -550,7 +966,209 @@ annotate entity /DMO/FSA_C_RootTP with
 
 ---
 
-# [List Report](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/9b4aa865c1e84634b6e105173fc3a5e7.html#user-interface)
+## Setting up QuickView
+
+*Search term:* `#QuickView`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+A quick view is a pop up that shows more information, when you click on an entry in a column or an object page. Typically, it is used in combination with one-to-one or zero-to-one associations. By clicking on the link, more information about the associated entity can be displayed. 
+
+To enable a quick view facet, the association entity needs to be annotated with `@UI.facet` with `type: #QUICK_VIEW`. For a better looking header of the quick view, the association entity gets typically annotated with `@UI.headerInfo`. Additionally, the key value can be replaced with another text property using `@ObjectModel.text.element`, so that the column is readable.
+
+> :information_source: Source: CDS View **/DMO/FSA_I_Navigation**
+
+```
+@UI.headerInfo: {
+  typeName: 'Navigation',
+  typeNamePlural: 'Navigations',
+  title.value: 'StringProperty',
+  description.value: 'StringProperty',
+  typeImageUrl: 'sap-icon://blank-tag'
+}
+
+// Search Term #QuickView
+define view entity /DMO/FSA_I_Navigation
+...
+{
+
+  @UI.facet: [
+    {
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Navigation',
+      targetQualifier: 'data',
+      purpose: #QUICK_VIEW
+    }
+  ]
+
+  @ObjectModel.text.element: ['StringProperty'] // Search Term #DisplayTextAndID
+  key id           as ID,
+
+  @UI.fieldGroup: [{ qualifier: 'data', position: 10 }]
+  string_property  as StringProperty,
+
+  @UI.fieldGroup: [{ qualifier: 'data', position: 20 }]
+  integer_property as IntegerProperty,
+
+  @UI.fieldGroup: [{ qualifier: 'data', position: 30 }]
+  decimal_property as DecimalProperty,
+
+  ...
+}
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+### QuickView with non-UUID key - NullValueIndicator
+
+*Search term:* `#QuickViewNullValueIndicator`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview-nullvalue.jpg" title="QuickView - NullValueIndicator" />
+
+When your associated entity (QuickView entity) has a key that is non-UUID, a referential constraint for the association does not get generated automatically. To do so, a property needs to act as a null value indicator for the QuickView property, similar to a value control property, using the annotation `@Semantics.nullValueIndicatorFor`.
+
+> :information_source: Source: CDS View **/DMO/FSA_I_Root**
+
+```
+define view entity /DMO/FSA_I_Root
+  ...
+  association [0..1] to /DMO/FSA_I_Criticality as _Criticality  on  $projection.CriticalityCode = _Criticality.Code
+{
+
+  @ObjectModel.foreignKey.association: '_Criticality'
+  criticality_code          as CriticalityCode,  // Property for QuickView link
+
+  // Search Term #QuickViewNullValueIndicator
+  @Semantics.nullValueIndicatorFor: 'CriticalityCode'
+  cast(' ' as abap_boolean preserving type ) as CriticalityNullValInd, // Null value indicator
+
+  ...
+}
+```
+
+Then setup your QuickView entity as usual.
+
+> :information_source: Source: CDS View **/DMO/FSA_I_Criticality**
+
+```
+define view entity /DMO/FSA_I_Criticality
+...
+{
+  // Search Term #QuickViewNullValueIndicator
+  @UI.facet: [
+    {
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Criticality QuickView(#QuickViewNullValueIndicator)',
+      targetQualifier: 'QuickView',
+      purpose: #QUICK_VIEW
+    }
+  ]
+  
+  @UI: {
+    fieldGroup: [
+      { 
+        qualifier: 'QuickView', 
+        position: 10
+      }
+    ]
+  }
+key code  as Code,
+  
+  // Search Term #QuickViewNullValueIndicator
+  @UI.fieldGroup: [
+    {
+      qualifier: 'QuickView', 
+      position: 20 
+    }
+  ]
+  descr as Description
+}
+```
+
+And finally add your QuickView property to your app, in this example, using fieldgroup.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.facet: [
+  // Search Term #HeaderCollectionFacet
+  {
+    purpose: #HEADER,
+    id: 'FacetCollection',
+    type: #COLLECTION
+  },
+  // Search Term #HeaderFieldGroup
+  {
+    parentId   : 'FacetCollection',
+    label      : 'General Data (#HeaderFieldGroup)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'HeaderData'
+  }
+]
+
+@UI: {
+  fieldGroup: [
+    // Search Term #QuickViewNullValueIndicator
+    {
+      qualifier: 'HeaderData',
+      criticality: 'CriticalityCode',
+      position: 50,
+      label: 'Criticality QuickView(#QuickViewNullValueIndicator)'
+    }
+  ]
+}
+CriticalityCode; // Property for QuickView link
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+## Export List Report to PDF
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2022](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2022) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/export_as.jpg" title="Export as.." width="50%" height="50%"/>
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/export_pdf.jpg" title="Export to PDF Settings" width="50%" height="50%" />
+
+It is possible to download a copy of the records in List Report in the format PDF/A without any additional configuration. Take note that not all data types are supported, i.e. Stream properties are ignored.
+
+To control which columns are to be exported, first adjust your List Report View Settings and select the columns to be shown. Then click the Dropdown button, which is next to the Export File button and choose `Export As...`, or use the shortcut key Ctrl+Shift+E. Select the format `Portable Document Format (*.pdf)` in the popup box and additional settings will appear. Click the `Export` button to start your download.
+
+The file will be exported to your Downloads folder for both Windows and MacOS.
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+## Leading Entity
+
+*Search term:* `#LeadingEntity`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/leading_entity.jpg" title="Leading Entity" />
+
+In a service definition, it is possible to annotate the leading entity of a service binding using annotation `@ObjectModel.leadingEntity.name`. This will make it easier for a user to find the starting node to start the app preview in a service binding. The leading node will have a tiny 'L' at the entity.
+
+> :information_source: Source: Service Definition **/DMO/UI_FeatureShowcaseApp**
+
+```
+@ObjectModel.leadingEntity.name: '/DMO/FSA_C_RootTP'
+define service /DMO/UI_FeatureShowcaseApp {
+...
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+# [List Report](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-cds-annotations-for-metadata-driven-uis#user-interface)
 
 ## List Report - Header Area
 
@@ -569,7 +1187,7 @@ With the annotation `@Consumption.filter.defaultValue` default values can be def
 CriticalityCode;
 ```
 
-More information: [ABAP RESTful Application Programming Model - Consumption Annotations](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/0addf879b42e4aa2824f630803ccbdfa.html)
+More information: [ABAP RESTful Application Programming Model - Consumption Annotations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/consumption-annotations)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -671,7 +1289,7 @@ IsoCurrency;
 CriticalityCode;
 ```
 
-More information: [ABAP RESTful Application Programming Model - Adding Selection Fields](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/e27b082ff3b849d8adba927794ffbd4f.html)
+More information: [ABAP RESTful Application Programming Model - Adding Selection Fields](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/adding-selection-fields)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -683,6 +1301,8 @@ More information: [ABAP RESTful Application Programming Model - Adding Selection
 
 #### Actions - List
 
+##### Actions in Toolbar
+
 *Search term:* `#ActionInLineItem`
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/action_line_item.jpg" title="Action - Line Item" />
@@ -693,12 +1313,14 @@ With this `@UI.lineItem` annotation, the action is displayed above the table on 
 
 ```
 // Search Term #ActionInLineItem
-@UI.lineItem: [{
-  type:#FOR_ACTION,
-  label: 'Change Criticality (#ActionInLineItem)',
-  dataAction: 'changeCriticality',
-  position: 10
-}]
+@UI.lineItem: [
+  {
+    type:#FOR_ACTION,
+    label: 'Change Criticality (#ActionInLineItem)',
+    dataAction: 'changeCriticality',
+    position: 10
+  }
+]
 LastChangedAt;
 ```
 
@@ -710,7 +1332,86 @@ action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $sel
 
 A regular action requires a line item to be selected before the button is activated but a static action is always active.
 
-More information: [ABAP RESTful Application Programming Model - Actions](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/83bad707a5a241a2ae93953d81d17a6b.html)
+More information: [ABAP RESTful Application Programming Model - Actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/actions)
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+##### Inline Actions in Line Item
+
+*Search term:* `#InlineActionInLineItem`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_line_item.jpg" title="Inline Action - Line Item" />
+
+Inline actions are used to trigger actions directly for a single line item. When declaring an inline action, the action button will show up in the table row within its own column.
+
+The keyword to use for this is `inline: true` in `@UI.lineItem`, `@UI.fieldGroup`, etc in conjunction with an action.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+// Search Term #InlineActionInLineItem
+@UI.lineItem: [
+  {
+    type:#FOR_ACTION,
+    label: 'Change Progress(#InlineActionInLineItem)',
+    dataAction: 'changeProgress',
+    inline: true,
+    emphasized: true,
+    importance: #HIGH,
+    position: 100
+  }
+]
+LastChangedAt;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+##### Copy Action in Line Item
+
+*Search term:* `#CopyActionInLineItem`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/copy_action_line_item.jpg" title="Copy Action - Line Item" />
+
+For a deep copy of an instance, the RAP framework does not provide a copy action out of the box, unlike create/edit/delete. However you can define a factory action in the BDEF that copies an instance, and by using the keyword `isCopyAction: true`, the action button will be rendered in UI harmoniously with Create/Delete. When no label is provided, it is automatically set to 'Copy'. 
+
+The cardinality of a factory action is always [1], that means, only one instance can be copied at a time.
+
+When used in conjunction with `inline: true` to render the Copy button at individual line items, a label must be provided by you.
+
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+// Search Term #CopyActionInLineItem
+@UI.lineItem: [
+  {
+    type:#FOR_ACTION,
+    dataAction: 'copyInstance',
+    isCopyAction: true
+  }
+]
+LastChangedAt;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+factory action copyInstance [1];
+```
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -729,16 +1430,58 @@ Here "FeatureShowcaseNavigation" is the semantic object to be referenced.
 ```
 // Search Tern #Navigation-IBN
 @Consumption.semanticObject: 'FeatureShowcaseNavigation'
-@UI.lineItem: [{
-  label: 'IntentBased Navigation (#NavAction-IBN)',
-  type: #FOR_INTENT_BASED_NAVIGATION,
-  semanticObjectAction: 'manage',
-  requiresContext: true
-}]
+@UI.lineItem: [
+  {
+    label: 'IntentBased Navigation (#NavAction-IBN)',
+    type: #FOR_INTENT_BASED_NAVIGATION,
+    semanticObjectAction: 'manage',
+    requiresContext: true
+  }
+]
 NavigationID;
 ```
 
-More information: [ABAP RESTful Application Programming Model - Based on Intent](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/25f37dc4567f4287b9bfbdd0040270f1.html)
+More information: [ABAP RESTful Application Programming Model - Based on Intent](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/based-on-intent)
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+##### Datafield WithAction in Line Item
+
+*Search term:* `#WithActionInLineItem`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_lineitem.jpg" title="Datafield WithAction in Line Item" />
+
+An action that is tied to a data value, which would be rendered as a hyperlink. Therefore it is crucial to specify the annotation at the desired element which has the data value.
+
+The keyword to use for this is `type: #WITH_ACTION`.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI: {
+  lineItem: [
+    {
+      position: 50,
+      criticality: 'CriticalityCode',
+      label: 'Change Criticality (#WithActionInLineItem)',
+      type: #WITH_ACTION,
+      dataAction: 'changeCriticality',
+      importance: #LOW
+    }
+  ]
+}
+FieldWithCriticality;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
+```
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -922,7 +1665,7 @@ To show it in the table, `@UI.lineItem` annotation is needed.
 StarsValue;
 ```
 
-Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/7ce1e3fc4cdf45a99d6c57cf7fcf271c.html#extension-node)
+Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -963,7 +1706,7 @@ To show it in the table, `@UI.lineItem` annotation is needed.
 ProgressIntegerValue;
 ```
 
-Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Progress](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/7ce1e3fc4cdf45a99d6c57cf7fcf271c.html#extension-node)
+Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Progress](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1009,20 +1752,22 @@ The data point needs to be referenced in a `@UI.chart` annotation in the measure
 
 ```
 // Search Term #BulletMicroChart, #BulletMicroChartTable
-@UI.chart: [{
-  qualifier: 'bulletChart',
-  title: 'Bullet Micro Chart (#BulletMicroChart)',
-  description: 'This is a micro chart',
-  chartType: #BULLET,
-  measures: ['IntegerValue'],
-  measureAttributes: [
-    {
-      measure: 'IntegerValue',
-      role: #AXIS_1,
-      asDataPoint: true
-    }
-  ]
-}]
+@UI.chart: [
+  {
+    qualifier: 'bulletChart',
+    title: 'Bullet Micro Chart (#BulletMicroChart)',
+    description: 'This is a micro chart',
+    chartType: #BULLET,
+    measures: ['IntegerValue'],
+    measureAttributes: [
+      {
+        measure: 'IntegerValue',
+        role: #AXIS_1,
+        asDataPoint: true
+      }
+    ]
+  }
+]
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -1066,20 +1811,22 @@ The data point needs to be referenced in a `@UI.chart` annotation in the measure
 
 ```
 // Search Term #RadialMicroChart, #RadialMicroChartTable
-@UI.chart: [{
-  qualifier: 'radialChart',
-  title: 'Radial Micro Chart (#RadialMicroChart)',
-  description: 'This is a micro chart',
-  chartType: #DONUT,
-  measures: ['RadialIntegerValue'],
-  measureAttributes: [
-    {
-      measure: 'RadialIntegerValue',
-      role: #AXIS_1,
-      asDataPoint: true
-    }
-  ]
-}]
+@UI.chart: [
+  {
+    qualifier: 'radialChart',
+    title: 'Radial Micro Chart (#RadialMicroChart)',
+    description: 'This is a micro chart',
+    chartType: #DONUT,
+    measures: ['RadialIntegerValue'],
+    measureAttributes: [
+      {
+        measure: 'RadialIntegerValue',
+        role: #AXIS_1,
+        asDataPoint: true
+      }
+    ]
+  }
+]
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -1131,103 +1878,67 @@ To show the contact card in the table you need to annotate the contact property 
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
-@UI.facet: [{
-  purpose    : #HEADER, // or #STANDARD
-  label      : 'General Data (#HeaderFieldGroup)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'HeaderData'
-}]
+@UI.facet: [
+  {
+    purpose    : #HEADER, // or #STANDARD
+    label      : 'General Data (#HeaderFieldGroup)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'HeaderData'
+  }
+]
 
 // Search Term #ContactInHeader
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  type: #AS_CONTACT,
-  label: 'Contact QuickView (#ContactInHeader)',
-  position: 50,
-  value: '_Contact'
-}]
+@UI.fieldGroup: [
+  {
+    qualifier: 'HeaderData',
+    type: #AS_CONTACT,
+    label: 'Contact QuickView (#ContactInHeader)',
+    position: 70,
+    value: '_Contact'
+  }
+]
 
 // Search Term #ContactInLineItem
-@UI.lineItem: [{
-  type:#AS_CONTACT,
-  label: 'Contact QuickView (#ContactInLineItem)',
-  value: '_Contact',
-  position: 120
-}]
+@UI.lineItem: [
+  {
+    type:#AS_CONTACT,
+    label: 'Contact QuickView (#ContactInLineItem)',
+    value: '_Contact',
+    position: 120
+  }
+]
 ContactID; 
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/e290553ccb50478fa98abc5306129aea.html)
+More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/contact-data)
 
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
-#### Adding a Quick View Facet to a Table
+#### Adding a Quick View to a Table
 
-*Search term:* `#QuickView`
+*Search term:* `#QuickViewTable`
 
-A quick view facet is a pop up for when you click on an entry in a column and get more information. Typically, it is used in combination with one-to-one associations, where the association name is displayed in the column. By clicking on the link, more information about the association entity can be displayed. To enable a quick view facet, the association entity needs to be annotated with `@UI.facet` with `type: #QUICK_VIEW`. For a better looking header of the quick view, the association entity gets typically annotated with `@UI.headerInfo`.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Navigation**
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview_table.jpg" title="QuickView - Table" width="70%" height="70%" />
 
-```
-@UI.headerInfo: {
-  typeName: 'Navigation',
-  typeNamePlural: 'Navigations',
-  title.value: 'StringProperty',
-  description.value: 'StringProperty',
-  typeImageUrl: 'sap-icon://blank-tag'
-}
+A quick view is a pop up that shows more information, when you click on an entry in a column or an object page. Typically, it is used in combination with one-to-one or zero-to-one associations. By clicking on the link, more information about the associated entity can be displayed. 
 
-@UI.facet: [{
-  type: #FIELDGROUP_REFERENCE,
-  label: 'Navigation',
-  targetQualifier: 'data',
-  purpose: #QUICK_VIEW
-}]
+To set up an entity as QuickView, follow the steps here: [Setting up QuickView](#setting-up-quickview)
 
-@UI.fieldGroup: [{ qualifier: 'data', position: 10 }]
-string_property  as StringProperty,
-
-@UI.fieldGroup: [{ qualifier: 'data', position: 20 }]
-integer_property as IntegerProperty,
-
-@UI.fieldGroup: [{ qualifier: 'data', position: 30 }]
-decimal_property as DecimalProperty,
-```
-
-Additionally, the key value can be replaced with another text property, so that the column is readable.
+To show the QuickView in a table, just use annotation `@UI.lineItem` to add the property, with has referential constraint defined, into the table.
 
 ```
-@ObjectModel.text.element: ['StringProperty'] // Search Term #DisplayTextAndID
-key id               as ID, 
-```
-
-To show a property with QuickView, it should be annotated with `@Consumption.semanticObject` and either `@UI.fieldGroup` or `@UI.lineItem`.
-
-```
-// Search Term #QuickView
-@UI.facet: [{
-  purpose    : #HEADER, // or #STANDARD
-  label      : 'General Data (#HeaderFieldGroup)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'HeaderData'
-}]
-
-@Consumption.semanticObject: 'FeatureShowcaseNavigation'
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  position: 40,
-  label: 'Navigation (#QuickView)'
-}]
-      
-// Search Tern #QuickView
-@UI.lineItem: [{ 
-  label: 'Navigation (#QuickView)',
-  importance: #HIGH,
-  position: 90
-}]
+// Search Tern #QuickViewTable
+@UI.lineItem: [
+  { 
+    label: 'Navigation (#QuickViewTable)',
+    importance: #HIGH,
+    position: 90
+  }
+]
 NavigationID;
 ```
 
@@ -1287,17 +1998,19 @@ Images are typically the first column in a table and help to visually guide the 
 
 ```
 // Search Term #Image
-@UI.lineItem: [{
-  cssDefault.width: '5em',
-  position: 10,
-  importance: #HIGH,
-  label: '(#Image)'
-}]
+@UI.lineItem: [
+  {
+    cssDefault.width: '5em',
+    position: 10,
+    importance: #HIGH,
+    label: '(#Image)'
+  }
+]
 @EndUserText.quickInfo: '(#Image)'
 ImageUrl;
 ```
 
-The property which contains the image url has to, additionally, be annotated with `@UI.imageURL: true`.
+The property which contains the image url has to, additionally, be annotated with `@Semantics.imageURL: true`.
 
 > :information_source: Source: CDS View **/DMO/FSA_I_Root**
 
@@ -1330,7 +2043,7 @@ field_with_quantity       as FieldWithQuantity,
 field_with_price          as FieldWithPrice,
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Interaction with Other Annotations](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/227ed9e03beb41b590f838338a5df0be.html)
+More Information: [ABAP RESTful Application Programming Model - Interaction with Other Annotations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/interaction-with-other-annotations)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1339,6 +2052,8 @@ More Information: [ABAP RESTful Application Programming Model - Interaction with
 #### Adding Large Object/Stream Property to a Table
 
 *Search term:* `#Stream, #StreamTable`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/streams_table.jpg" title="Large Object/Streams - Table" />
 
 You can enable your RAP application for maintaining large objects (LOBs). By doing so, you provide end users the option to incorporate external binary files or text files when editing entity instances. First the appropriate fields should be added into the database table and the CDS view, and also the annotations `@Semantics.largeObject` and `@Semantics.mimeType`. To show it in a table, you will need annotation `@UI.lineItem`. Lastly, you should also update the mapping and the draft table in your behaviour definition.
 
@@ -1399,7 +2114,7 @@ mapping for /dmo/fsa_child_a {
 }
 ```
 
-More Information on data modelling for Large Object: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/10a3eb645b83413cbbebe4fc1d879a62.html)
+More Information: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/working-with-large-objects)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1408,6 +2123,8 @@ More Information on data modelling for Large Object: [ABAP RESTful Application P
 #### Adding Navigation with URL to a Table
 
 *Search term:* `#Navigation-URL`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/url_navigation_table.jpg" title="URL Navigation - Table" />
 
 You can set the text of a property as a link to an external website using the annotation `@UI.lineItem.type: #WITH_URL`.
 
@@ -1427,13 +2144,13 @@ You can set the text of a property as a link to an external website using the an
 FieldWithUrlText;
 ```
 
-More Information: [ABAP RESTful Application Programming Model - With URL](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7c19fe15d6245f290b5a093ff499452.html)
+More Information: [ABAP RESTful Application Programming Model - With URL](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/with-url)
 
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
-# [Object Page](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/9b4aa865c1e84634b6e105173fc3a5e7.html#user-interface)
+# [Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-cds-annotations-for-metadata-driven-uis#user-interface)
 
 ## Object Page - General Features
 
@@ -1442,6 +2159,8 @@ More Information: [ABAP RESTful Application Programming Model - With URL](https:
 #### Communication Properties
 
 *Search term:* `#CommunicationFields`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/communication.jpg" title="Communication - Object Page" />
 
 To display emails and phone numbers as a link, they are annotated with `@Semantics.email.address: true` or `@Semantics.telephone.type`
 
@@ -1461,12 +2180,14 @@ telephone                 as Telephone,
 
 ```
 // Search Term #Communication
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  label      : 'Communication Subsection(#Communication)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'communication'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, // or #STANDARD
+    label      : 'Communication Subsection(#Communication)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'communication'
+  }
+]
 
 @UI.fieldGroup: [{ qualifier: 'communication' }] // Search Term #Communication
 Email;
@@ -1475,7 +2196,7 @@ Email;
 Telephone;
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/e290553ccb50478fa98abc5306129aea.html)
+More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/contact-data)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1485,6 +2206,8 @@ More Information: [ABAP RESTful Application Programming Model - Contact Data](ht
 
 *Search term:* `#TimeAndDate`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/time_and_date.jpg" title="Time and Date - Object Page" />
+
 SAP Fiori Elements provides out of the box support for displaying and editing dates and times, as well as time stamps. No additional annotations are needed, the properties just need to have the corresponding data types.
 
 The following annotations are used in the app, in order to group the time and date fields and show them in a facet.
@@ -1493,12 +2216,14 @@ The following annotations are used in the app, in order to group the time and da
 
 ```
 // Search Term #TimeAndDate
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  label      : 'Time and Date (#TimeAndDate)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'timeAndDate'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, // or #STANDARD
+    label      : 'Time and Date (#TimeAndDate)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'timeAndDate'
+  }
+]
 
 @UI.fieldGroup: [{ qualifier: 'timeAndDate' }] // Search Term #TimeAndDate
 ValidTo;
@@ -1518,6 +2243,8 @@ Timestamp;
 
 *Search term:* `#MultiLineText`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/multilinetext.jpg" title="Multi Line Text - Object Page" />
+
 With the annotation `@UI.multiLineText` longer strings are displayed in multiple lines.
 
 > :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
@@ -1530,7 +2257,7 @@ Description;
 DescriptionCustomGrowing;
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Multi-Line Text](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/79a45fb4d6e3487791d17cc6199d51be.html)
+More Information: [ABAP RESTful Application Programming Model - Multi-Line Text](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/multi-line-text)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1543,6 +2270,8 @@ More Information: [ABAP RESTful Application Programming Model - Multi-Line Text]
 For SAP GUI-based applications it is possible to define a collective search help that combines several elementary search helps. You can choose one of several alternative search paths and retrieve input values from multiple sources/tables in a single dialog. In Fiori UI this is also possible via a collective value help using an **abstract entity** comprising a list of assigned elementary search helps and potential mappings of the bound field names.
 
 The collective value help shall be annotated with `@ObjectModel.collectiveValueHelp.for.element` pointing to the field, for which the collective value help is defined. The field referenced by `@ObjectModel.collectiveValueHelp.for.element` shall be assigned at least a single elementary value help using annotation `@Consumption.valueHelpDefinition`.
+
+Only the following keywords can be used for a collective value help: `entity.name`, `entity.element`, `additionalBinding.localElement`, `additionalBinding.element` and `qualifier`.
 
 > :information_source: Source: CDS Abstract Entity **/DMO/FSA_D_CountryCVH**
 
@@ -1605,7 +2334,19 @@ Region,
 
 *Search term:* `#SideEffects, #SideEffectsSection`
 
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
 Side Effects annotations specify to the UI, which targets to be refreshed in order to show updated values that arises from field changes, actions, or determine actions. Side effects are defined in the behaviour definition. There are a variety of ways to annotate side effects by combining the triggers and the affected components, and a few examples are shown in the app:
+
+:warning: If you use projection, remember to add the following to your projection behaviour definition.
+
+```
+projection...
+
+use side effects;
+define behavior for ProjectionView {
+}
+```
 
 #### Field affects field
 
@@ -1809,6 +2550,8 @@ define behavior for /DMO/FSA_R_ChildTP alias Child
 }
 ```
 
+More Information: [ABAP RESTful Application Programming Model - Side Effects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/side-effects)
+
 :arrow_up_small: [Back to Content](#content)
 
 ---
@@ -1845,8 +2588,8 @@ The title and subtitle of an Object Page are defined with the annotation `@UI.he
 The attribute `typeName` is the title and it is displayed next to the SAP Logo in header bar on the Object Page. The attribute `typeNamePlural` will be shown, if all entities are shown in a table. The attribute `title` is displayed as the header in the Object Page in bold. Attribute `description` is shown beneath `title` and if the optional `imageUrl` is given, then the picture will be visible on the left side of the `title` and `description`. If no url is given for the `imageUrl`, but `typeImageUrl` is defined, it will be displayed instead.
 
 More Information: 
-- [ABAP RESTful Application Programming Model - Defining the Table Header of a List Report](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/5db55c8338f342f9ae8bff1e78f547c9.html)
-- [ABAP RESTful Application Programming Model - Defining the Title Section of an Object Page](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/5f4c562a9ab24b08a6c23bc1db070c4a.html)
+- [ABAP RESTful Application Programming Model - Defining the Table Header of a List Report](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-table-header-of-list-report)
+- [ABAP RESTful Application Programming Model - Defining the Title Section of an Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-title-section-of-object-page)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1879,7 +2622,7 @@ The header facet is displayed in the header of an Object Page. The facet is anno
 FieldWithPrice;
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Using Facets to change the Object Page Layout](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/a7f4d7c6c92b4f929695eeed6e8c38e1.html)
+More Information: [ABAP RESTful Application Programming Model - Using Facets to change the Object Page Layout](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/using-facets-to-change-object-page-layout)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -1887,7 +2630,7 @@ More Information: [ABAP RESTful Application Programming Model - Using Facets to 
 
 ### Header Field Group Facet
 
-*Search term:* `#HeaderFieldGroup`
+*Search term:* `#HeaderFieldGroup`, `#ContactInHeader`, `#OPQuickView`
 
 Field groups can be part of a header.
 
@@ -1895,48 +2638,66 @@ Field groups can be part of a header.
 
 ```
 // Search Term #HeaderFieldGroup
-@UI.facet: [{
-  purpose: #HEADER
-  label      : 'General Data (#HeaderFieldGroup)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'HeaderData'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER
+    label      : 'General Data (#HeaderFieldGroup)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'HeaderData'
+  }
+]
 ```
 
-A quick view contact card can be displayed (#ContactInHeader). A quick view facet can be displayed by just adding the property as a data field (#QuickView). Both implementations are identical to how they would be added as a line item in a List Report.
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/header_fg.jpg" title="Header Field Group - Object Page" />
+
+A quick view contact card can be displayed (#ContactInHeader). A QuickView can be displayed by just adding the property as a data field (#OPQuickView). Both implementations are identical to how they would be added as a line item in a List Report:
+- [Adding a Contact Quick View to a Table](#adding-a-contact-quick-view-to-a-table)
+- [Adding a Quick View to a Table](#adding-a-quick-view-to-a-table)
 
 ```
 // Search Term #HeaderFieldGroup
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  position: 10
-}]
+@UI.fieldGroup: [
+  {
+    qualifier: 'HeaderData',
+    position: 10,
+    label: 'Field with Sem. Key(#SemanticKey)'
+  }
+]
 StringProperty;
 
 // Search Term #ContactInHeader, #HeaderFieldGroup
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  type: #AS_CONTACT,
-  label: 'Contact QuickView (#ContactInHeader)',
-  position: 50,
-  value: '_Contact'
-}]
+@UI.fieldGroup: [
+  {
+    qualifier: 'HeaderData',
+    type: #AS_CONTACT,
+    label: 'Contact QuickView (#ContactInHeader)',
+    position: 70,
+    value: '_Contact'
+  }
+]
 ContactID;
 
-// Search Term #HeaderFieldGroup
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  criticality: 'CriticalityCode',
-  position: 20
-}]
+// Search Term #HeaderFieldGroup, #WithAction
+@UI.fieldGroup: [
+  {
+    qualifier: 'HeaderData',
+    criticality: 'CriticalityCode',
+    position: 20,
+    label: 'Change Criticality (#WithAction)',
+    dataAction: 'changeCriticality',
+    type: #WITH_ACTION
+  }
+]
 FieldWithCriticality;
 
-// Search Term #HeaderFieldGroup, #QuickView
-@UI.fieldGroup: [{
-  qualifier: 'HeaderData',
-  position: 40,
-  label: 'Navigation (#QuickView)'
-}]
+// Search Term #HeaderFieldGroup, #OPQuickView
+@UI.fieldGroup: [
+  {
+    qualifier: 'HeaderData',
+    position: 50,
+    label: 'Navigation QuickView (#OPQuickView)'
+  }
+]
 NavigationID;
 ```
 
@@ -1973,12 +2734,14 @@ The property in the field group can be optionally annotated with [`@UI.MultiLine
 
 ```
 // Search Term #PlainText
-@UI.facet: [{
-  purpose: #HEADER,
-  type: #FIELDGROUP_REFERENCE,
-  label: 'Plain Text (#PlainText)',
-  targetQualifier: 'plainText'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Plain Text (#PlainText)',
+    targetQualifier: 'plainText'
+  }
+]
 
 @UI: {
   // Search Term #PlainText
@@ -1989,7 +2752,7 @@ The property in the field group can be optionally annotated with [`@UI.MultiLine
 Description;
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Grouping Fields](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/27c938b06ce74da3bb70c9dc4211d7e6.html)
+More Information: [ABAP RESTful Application Programming Model - Grouping Fields](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/grouping-fields)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2010,10 +2773,10 @@ The property of an entity annotated with `@Semantics.address.label` can be direc
 define view entity /DMO/FSA_I_Contact
 ...
 {
-      ...
-      @Semantics.address.label: true
-      @Consumption.valueHelpDefault.display:false 
-      address_label as AddressLabel,
+  ...
+  @Semantics.address.label: true
+  @Consumption.valueHelpDefault.display:false 
+  address_label as AddressLabel,
 }
 ```
 
@@ -2021,13 +2784,15 @@ define view entity /DMO/FSA_I_Contact
 
 ```
 // Search Term #AddressFacet
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  label     : 'Address (#AddressFacet)',
-  type      : #ADDRESS_REFERENCE,
-  targetElement: '_Contact',
-  targetQualifier: 'pref'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, // or #STANDARD
+    label     : 'Address (#AddressFacet)',
+    type      : #ADDRESS_REFERENCE,
+    targetElement: '_Contact',
+    targetQualifier: 'pref'
+  }
+]
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -2039,6 +2804,8 @@ define view entity /DMO/FSA_I_Contact
 #### Rating
 
 *Search term:* `#DataPointRating`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_rating_ind.jpg" title="Rating Indicator - Object Page" />
 
 To add a rating indicator (stars) to the object page header, you first need to define a datapoint with `@UI.dataPoint`. The property where datapoint is defined sets how many stars are visible. Values between x.25 and x.74 are displayed as a half star. The attribute `targetValue` defines how many stars are possible. **Most importantly, the qualifier needs to match the property name.**
 
@@ -2060,15 +2827,17 @@ StarsValue;
 After creating the data point, it has to be added to the `@UI.facet` annotation.
 
 ```
-@UI.facet: [{
-  // Search Term #DataPointRating
-  purpose: #HEADER, // or #STANDARD
-  type       : #DATAPOINT_REFERENCE,
-  targetQualifier: 'StarsValue'
-}]
+@UI.facet: [
+  {
+    // Search Term #DataPointRating
+    purpose: #HEADER, // or #STANDARD
+    type       : #DATAPOINT_REFERENCE,
+    targetQualifier: 'StarsValue'
+  }
+]
 ```
 
-Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/7ce1e3fc4cdf45a99d6c57cf7fcf271c.html#extension-node)
+Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2077,6 +2846,8 @@ Example: [ABAP RESTful Application Programming Model - Develop Node Extensions -
 #### Progress
 
 *Search term:* `#DataPointProgress`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_progress_ind.jpg" title="Progress Indicator - Object Page" />
 
 To add a progress indicator to the object page header, you first need to define a datapoint with `@UI.dataPoint`. The property where datapoint is defined sets the current progress and the attribute `targetValue`, the maximum progress. Additionally, a criticality can be given, if wanted. **Most importantly, the qualifier needs to match the property name.**
 
@@ -2099,15 +2870,17 @@ ProgressIntegerValue;
 After creating the data point, it has to be added to the `@UI.facet` annotation.
 
 ```
-@UI.facet: [{
-  // Search Term #DataPointProgress
-  purpose: #HEADER, // or #STANDARD
-  type       : #DATAPOINT_REFERENCE,
-  targetQualifier: 'ProgressIntegerValue'
-}]
+@UI.facet: [
+  {
+    // Search Term #DataPointProgress
+    purpose: #HEADER, // or #STANDARD
+    type       : #DATAPOINT_REFERENCE,
+    targetQualifier: 'ProgressIntegerValue'
+  }
+]
 ```
 
-Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/7ce1e3fc4cdf45a99d6c57cf7fcf271c.html#extension-node)
+Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Progress](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2161,6 +2934,8 @@ In the following examples, all used attributes are mandatory.
 
 *Search term:* `#AreaMicroChart`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_area_mc.jpg" title="Area Micro Chart - Object Page" />
+
 The area micro chart is a trend chart, which provides information for the actual and target value for a specified dimension. The displayed values at the bottom of the chart are the boundary values of the dimension. The values above the chart are the boundary values of the measure attribute.
 
 > :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
@@ -2210,7 +2985,7 @@ IntegerValueForAreaChart;
 // Search Term #AreaMicroChart
 @UI.facet: [
   {
-    purpose: #HEADER, // or #STANDARD
+    purpose: #HEADER,
     type       : #CHART_REFERENCE,
     targetQualifier: 'areaChart',
     targetElement: '_Chart'
@@ -2227,6 +3002,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 #### Bullet Micro Chart
 
 *Search term:* `#BulletMicroChart`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_bullet_mc.jpg" title="Bullet Micro Chart - Object Page" />
 
 The bullet chart features a single measure and compares it to one or more other measures (e.g. value with target comparison). Both `criticality` and `criticalityCalculation` are supported, but if both are given `criticality` overrides `criticalityCalculation`. The bullet chart does not support the criticality value of 5 (new item). The `measuresAttributes`, while it is mandatory, has no effect on the chart as the values come from datapoint.
 
@@ -2260,7 +3037,7 @@ Facet
 // Search Term #BulletMicroChart
 @UI.facet: [
   {
-    purpose: #HEADER, // or #STANDARD
+    purpose: #HEADER,
     type       : #CHART_REFERENCE,
     targetQualifier: 'bulletChart'
   }
@@ -2281,7 +3058,7 @@ Data Point. The attribute `minimumValue` is needed to render the chart properly.
 IntegerValue;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2290,6 +3067,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 #### Radial Micro Chart
 
 *Search term:* `#RadialMicroChart`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_radial_mc.jpg" title="Radial Micro Chart - Object Page" />
 
 The radial micro chart displays a single percentage value. The `measureAttributes`, while mandatory, has no effect on the chart as the values come from datapoint.
 
@@ -2323,7 +3102,7 @@ Facet
 // Search Term #RadialMicroChart
 @UI.facet: [
   {
-    purpose: #HEADER, // or #STANDARD
+    purpose: #HEADER, 
     type       : #CHART_REFERENCE,
     targetQualifier: 'radialChart'
   }
@@ -2342,7 +3121,7 @@ Data Point. The percentage value is the fraction of the property value and the t
 RadialIntegerValue;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2352,32 +3131,36 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 *Search term:* `#LineMicroChart`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_line_mc.jpg" title="Line Micro Chart - Object Page"  />
+
 The line chart displays a series of data points as a line. The bottom values are the border values of the `dimension`. The upper left value is the smallest value of the first `measures` property and the upper right value is the largest value of the last `measures` property. The shown unit of measure is from the first entry.
 
 > :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #LineMicroChart
-@UI.chart: [{ 
-  qualifier: 'lineChart',
-  title: 'Line Micro Chart (#LineMicroChart)',
-  description: 'This is a micro chart',
-  chartType: #LINE,
-  measures: ['IntegerValueForLineChart', 'TargetValue'],
-  dimensions: ['Dimensions'],
-  measureAttributes: [
-    { 
-      measure: 'IntegerValueForLineChart',
-      role: #AXIS_2,
-      asDataPoint: true
-    },
-    { 
-      measure: 'TargetValue',
-      role: #AXIS_2,
-      asDataPoint: true
-    }
-  ]
-}]
+@UI.chart: [
+  { 
+    qualifier: 'lineChart',
+    title: 'Line Micro Chart (#LineMicroChart)',
+    description: 'This is a micro chart',
+    chartType: #LINE,
+    measures: ['IntegerValueForLineChart', 'TargetValue'],
+    dimensions: ['Dimensions'],
+    measureAttributes: [
+      { 
+        measure: 'IntegerValueForLineChart',
+        role: #AXIS_2,
+        asDataPoint: true
+      },
+      { 
+        measure: 'TargetValue',
+        role: #AXIS_2,
+        asDataPoint: true
+      }
+    ]
+  }
+]
 ```
 
 Data Points. It is recommended to only use one measure, and a maximum of three measures, if more is required. If the attribute `criticality` contains a path, then the value of the last data point's `criticality` determines the color of the line.
@@ -2404,15 +3187,17 @@ IntegerValueForLineChart;
 
 ```
 // Search Term #LineMicroChart
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #CHART_REFERENCE,
-  targetQualifier: 'lineChart',
-  targetElement: '_Chart'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, 
+    type: #CHART_REFERENCE,
+    targetQualifier: 'lineChart',
+    targetElement: '_Chart'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2422,27 +3207,31 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 *Search term:* `#ColumnMicroChart`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_column_mc.jpg" title="Column Micro Chart - Object Page" />
+
 A column chart uses vertical bars to compare values of a dimension. The displayed values at the bottom of the chart are the boundary values of the `dimensions`. The values above the chart are the boundary values of the `measureAttributes`.
 
 > :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ColumnMicroChart
-@UI.chart: [{ 
-  qualifier: 'columnChart',
-  title: 'Column Micro Chart (#ColumnMicroChart)',
-  description: 'This is a micro chart',
-  chartType: #COLUMN,
-  measures: ['IntegerValueForOtherCharts'],
-  dimensions: ['Dimensions'],
-  measureAttributes: [
-    { 
-      measure: 'IntegerValueForOtherCharts',
-      role: #AXIS_1,
-      asDataPoint: true
-    }
-  ]
-}]
+@UI.chart: [
+  { 
+    qualifier: 'columnChart',
+    title: 'Column Micro Chart (#ColumnMicroChart)',
+    description: 'This is a micro chart',
+    chartType: #COLUMN,
+    measures: ['IntegerValueForOtherCharts'],
+    dimensions: ['Dimensions'],
+    measureAttributes: [
+      { 
+        measure: 'IntegerValueForOtherCharts',
+        role: #AXIS_1,
+        asDataPoint: true
+      }
+    ]
+  }
+]
 ```
 
 Data Point. Both `criticality` and `criticalityCalculation` are supported, but if both are given `criticality` overrides `criticalityCalculation`.
@@ -2460,15 +3249,17 @@ IntegerValueForOtherCharts;
 
 ```
 // Search Term #ColumnMicroChart
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #CHART_REFERENCE,
-  targetQualifier: 'columnChart',
-  targetElement: '_Chart'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, 
+    type: #CHART_REFERENCE,
+    targetQualifier: 'columnChart',
+    targetElement: '_Chart'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2477,6 +3268,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 #### Harvey Micro Chart
 
 *Search term:* `#HarveyMicroChart`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_harvey_mc.jpg" title="Harvey Micro Chart - Object Page" />
 
 A harvey chart plots a single measure value against a maximum value.
 
@@ -2520,14 +3313,16 @@ Facet
 
 ```
 // Search Term #HarveyMicroChart
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #CHART_REFERENCE,
-  targetQualifier: 'harveyChart'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, 
+    type: #CHART_REFERENCE,
+    targetQualifier: 'harveyChart'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2536,6 +3331,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 #### Stacked Bar Micro Chart
 
 *Search term:* `#StackedBarMicroChart`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_stackedbar_mc.jpg" title="Stacked Bar Micro Chart - Object Page" />
 
 A stacked bar chart uses vertical bars to compare values of a dimension. The displayed values at the bottom of the chart are the boundary values of the `dimensions`. The values above the chart are the boundary values of the `measureAttributes`.
 
@@ -2575,15 +3372,17 @@ IntegerValueForOtherCharts;
 
 ```
 // Search Term #StackedBarMicroChart
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #CHART_REFERENCE,
-  targetQualifier: 'stackedBarChart',
-  targetElement: '_Chart'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, 
+    type: #CHART_REFERENCE,
+    targetQualifier: 'stackedBarChart',
+    targetElement: '_Chart'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2593,27 +3392,31 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 *Search term:* `#ComparisionMicroChart`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_comparison_mc.jpg" title="Comparison Micro Chart - Object Page" />
+
 A comparison chart uses three horizontal bars to compare values of a dimension. If more values are defined in `dimensions`, they will only show up in the tooltip. The displayed values on the left represent the dimension value of each data point. The values on the right are the actual values. If a unit of measure is shown, then it is from the first data point to be plotted.
 
 > :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ComparisonMicroChart
-@UI.chart: [{ 
-  qualifier: 'comparisonChart',
-  title: 'Comparison Micro Chart (#ComparisonMicroChart)',
-  description: 'This is a micro chart',
-  chartType: #BAR,
-  measures: ['IntegerValueForOtherCharts'],
-  dimensions: ['Dimensions'],
-  measureAttributes: [
-    { 
-      measure: 'IntegerValueForOtherCharts',
-      role: #AXIS_1,
-      asDataPoint: true
-    }
-  ]
-}]
+@UI.chart: [
+  { 
+    qualifier: 'comparisonChart',
+    title: 'Comparison Micro Chart (#ComparisonMicroChart)',
+    description: 'This is a micro chart',
+    chartType: #BAR,
+    measures: ['IntegerValueForOtherCharts'],
+    dimensions: ['Dimensions'],
+    measureAttributes: [
+      { 
+        measure: 'IntegerValueForOtherCharts',
+        role: #AXIS_1,
+        asDataPoint: true
+      }
+    ]
+  }
+]
 ```
 
 Data Point. For semantic coloring, only the attribute `criticality` is supported.
@@ -2631,15 +3434,17 @@ IntegerValueForOtherCharts;
 
 ```
 // Search Term #ComparisonMicroChart
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #CHART_REFERENCE,
-  targetQualifier: 'comparisonChart',
-  targetElement: '_Chart'
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, 
+    type: #CHART_REFERENCE,
+    targetQualifier: 'comparisonChart',
+    targetElement: '_Chart'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2648,6 +3453,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 ### Large Object/Stream Property
 
 *Search term:* `#Stream`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_streams.jpg" title="Large Object/Streams - Object Page" />
 
 You can enable your RAP application for maintaining large objects (LOBs). By doing so, you provide end users the option to incorporate external binary files or text files when editing entity instances. First the appropriate fields should be added into the database table and the CDS view, and also the annotations `@Semantics.largeObject` and `@Semantics.mimeType`.  To show it in a standard or header facet, you will need annotation `@UI.facet`. Lastly, you should also update the mapping and the draft table in your behaviour definition.
 
@@ -2725,13 +3532,52 @@ mapping for /dmo/fsa_child_a {
 }
 ```
 
-More Information on data modelling for Large Object: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/10a3eb645b83413cbbebe4fc1d879a62.html)
+More Information on data modelling for Large Object: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/working-with-large-objects)
 
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
-### Actions - Object Page
+### Actions - Object Page Header Area
+
+#### Copy Action in Object Page
+
+*Search term:* `#OPCopyAction`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_copy_action.jpg" title="Copy Action - Object Page" width="60%" height="60%" />
+
+For a deep copy of an instance, the RAP framework does not provide a copy action out of the box, unlike create/edit/delete. However you can define a factory action in the BDEF that copies an instance, and by using the keyword `isCopyAction: true`, the action button will be rendered in UI harmoniously with Edit/Delete.
+
+The cardinality of a factory action is always [1], that means, only one instance can be copied at a time.
+
+When no label is provided, it is automatically set to 'Copy'. 
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.identification: [
+  // Search Term #OPCopyAction
+  {
+    type:#FOR_ACTION,
+    dataAction: 'copyInstance',
+    isCopyAction: true
+  }
+]
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+factory action copyInstance [1];
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+#### Regular Actions
 
 *Search term:* `#OPHeaderAction`
 
@@ -2741,13 +3587,15 @@ Actions for the Object Page in general are annotated using `@UI.identification`.
 
 ```
 // Search Term #OPHeaderAction
-@UI.identification: [{
-  type: #FOR_ACTION,  //Action in the RootEntities of the object page next to the edit button
-  label: 'Change Criticality (#OPHeaderAction)',
-  criticality: 'CriticalityCode',
-  criticalityRepresentation: #WITH_ICON,
-  dataAction: 'changeCriticality'
-}]
+@UI.identification: [
+  {
+    type: #FOR_ACTION,  //Action in the RootEntities of the object page next to the edit button
+    label: 'Change Criticality (#OPHeaderAction)',
+    criticality: 'CriticalityCode',
+    criticalityRepresentation: #WITH_ICON,
+    dataAction: 'changeCriticality'
+  }
+]
 ID;
 ```
 
@@ -2757,7 +3605,7 @@ ID;
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Action Implementation - UI Consumption of actions](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/6edad7d113394602b4bfa37e07f37764.html#ui-consumption-of-actions)
+More Information: [ABAP RESTful Application Programming Model: Action Implementation - UI Consumption of actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/action-implementation#ui-consumption-of-actions)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2767,9 +3615,11 @@ More Information: [ABAP RESTful Application Programming Model: Action Implementa
 
 *Search term:* `#DynamicCRUD`
 
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/update_hidden.jpg" title="Update Hidden" width="80%" height="80%" />
 
-<img src="https://[github.tools.sap/ABAP-for-HANA-Programming-Model/fiori-feature-showcase-app/blob/main/Images/Guide](https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide)/upd_del_hidden.jpg" title="Update and Delete Hidden" width="80%" height="80%" />
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/upd_del_hidden.jpg" title="Update and Delete Hidden" width="80%" height="80%" />
 
 # 
 
@@ -2781,6 +3631,63 @@ The visibility of the "Edit", "Create" and "Delete" buttons in the Object Page c
 // Search Term #DynamicCRUD
 @UI.updateHidden: #(UpdateHidden)
 @UI.deleteHidden: #(DeleteHidden)
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+#### Datafield WithAction in Object Page
+
+*Search term:* `#WithActionInOP`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_op.jpg" title="Datafield WithAction in Object Page" width="50%" height="50%" />
+
+An action that is tied to a data value, which would be rendered as a hyperlink. Therefore it is crucial to specify the annotation at the desired element which has the data value.
+
+The keyword to use for this is `type: #WITH_ACTION`.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.facet: [
+  // Search Term #HeaderCollectionFacet
+  {
+    purpose: #HEADER,
+    id: 'FacetCollection',
+    type: #COLLECTION
+  },
+  // Search Term #HeaderFieldGroup
+  {
+    parentId   : 'FacetCollection',
+    label      : 'General Data (#HeaderFieldGroup)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'HeaderData'
+  }
+]
+
+@UI: {
+  fieldGroup: [
+    // Search Term #HeaderFieldGroup, #WithActionInOP
+    {
+      qualifier: 'HeaderData',
+      criticality: 'CriticalityCode',
+      position: 30,
+      label: 'Change Criticality (#WithActionInOP)',
+      dataAction: 'changeCriticality',
+      type: #WITH_ACTION
+    }
+  ]
+}
+FieldWithCriticality;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -2855,7 +3762,7 @@ The `@UI.textArrangement` annotation defines how the new text is displayed. The 
 CriticalityCode;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Providing Text by Text Elements in the Same Entity](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/5e1eae1a7d8e4ce69acabb32d5b9cf9a.html)
+More Information: [ABAP RESTful Application Programming Model: Providing Text by Text Elements in the Same Entity](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/providing-text-by-text-elements-in-same-entity)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2871,19 +3778,21 @@ Any header facet, section or data field can be hidden with the annotation `@UI.x
 
 ```
 // Search Term #HidingContent
-@UI.facet: [{
-  purpose: #HEADER, // or #STANDARD
-  type: #FIELDGROUP_REFERENCE,
-  label: 'Section Visible when in Edit(#HidingContent)',
-  targetQualifier: 'ShowWhenInEdit',
-  hidden: #( IsActiveEntity )
-}]
+@UI.facet: [
+  {
+    purpose: #HEADER, // or #STANDARD
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Section Visible when in Edit(#HidingContent)',
+    targetQualifier: 'ShowWhenInEdit',
+    hidden: #( IsActiveEntity )
+  }
+]
 
 @UI.fieldGroup: [ { qualifier: 'ShowWhenInEdit' }] // Search Term #HidingContent
 StringProperty;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Hiding Fields Dynamically on the Object Page](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/d840cee5b8f74604ad272a6d4bcb43b7.html)
+More Information: [ABAP RESTful Application Programming Model: Hiding Fields Dynamically on the Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/hiding-fields-dynamically-on-object-page)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -2892,6 +3801,8 @@ More Information: [ABAP RESTful Application Programming Model: Hiding Fields Dyn
 #### Preview
 
 *Search term:* `#Preview`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_preview.jpg" title="IsPartOfPreview - Object Page" />
 
 A reference facet in a collection facet is not shown after loading the app, when the reference facet has the `@UI.facet.isPartOfPreview` annotation and it is set to false. The sub section is then hidden beneath a "Show more" button on the UI.
 
@@ -2934,14 +3845,17 @@ It is not necessary to use the `@UI.fieldGroup` annotation to display the field,
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
-@UI.facet: [{
-  // Search Term #OPForm
-  purpose: #HEADER, // or #STANDARD
-  label      : 'FieldGroup (#OPForm)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'OPForm',
-  id: 'SubSectionID'
-}]
+@UI.facet: [
+  {
+    // Search Term #OPForm
+    purpose: #HEADER, // or #STANDARD
+    label      : 'FieldGroup (#OPForm)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'OPForm',
+    id: 'SubSectionID'
+  }
+]
+
 // Search Term #MultiInputField
 @UI.fieldGroup: [
   {
@@ -2989,14 +3903,16 @@ To use presentation variant for a child entity in the object page, it is necessa
 
 ```
 // Search Term #OPTable, #PresentationVariant-Child, #SelectionPresentationVariant-Child, #SelectionVariant-Child
-@UI.facet: [{
-  purpose: #STANDARD,
-  type: #SELECTIONPRESENTATIONVARIANT_REFERENCE,
-  targetElement: '_Child',
-  targetQualifier: 'ChildSP',
-  label: 'Child Entity (1..n)(#OPTable)',
-  id: 'childEntitiesSection'
-}]
+@UI.facet: [
+  {
+    purpose: #STANDARD,
+    type: #SELECTIONPRESENTATIONVARIANT_REFERENCE,
+    targetElement: '_Child',
+    targetQualifier: 'ChildSP',
+    label: 'Child Entity (1..n)(#OPTable)',
+    id: 'childEntitiesSection'
+  }
+]
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -3053,48 +3969,93 @@ A SelectionPresentationVariant bundles a Selection Variant and a Presentation Va
 
 *Search term:* `#ConnectedFields`
 
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_connected_fields.jpg" title="Connected Fields - Object Page" />
+
 When two properties are semantically connected, they can be displayed next to each other under one label, to show their data relation. The connected field is defined with the annotation `@UI.connectedFields`. The attribute `template` is a string which defines in which order the properties are displayed and what is displayed between both properties, for example a slash. 
 
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #ConnectedFields
-@UI.connectedFields: [{
-  qualifier: 'ConnectedFields',
-  groupLabel: 'Connected Fields (#ConnectedFields)',
-  name: 'integer',
-  template: '{integer} / {target}'
-}]
+@UI.connectedFields: [
+  {
+    qualifier: 'ConnectedFields',
+    groupLabel: 'Connected Fields (#ConnectedFields)',
+    name: 'integer',
+    template: '{integer} / {target}'
+  }
+]
 IntegerValue;
 
 // Search Term #ConnectedFields
-@UI.connectedFields: [{
-  qualifier: 'ConnectedFields',
-  name: 'target'
-}]
+@UI.connectedFields: [
+  {
+    qualifier: 'ConnectedFields',
+    name: 'target'
+  }
+]
 TargetValue;
 ```
 
 The connected field can only be displayed in a form using `@UI.fieldGroup` or in a `#STANDARD` facet. They cannot be rendered in a table with `@UI.lineItem`, with `@UI.identification` or in header facets.
 
 ```
-@UI.facet: [{
-  // Search Term #OPForm
-  purpose    : #STANDARD,
-  label      : 'FieldGroup (#OPForm)',
-  type       : #FIELDGROUP_REFERENCE,
-  targetQualifier: 'OPForm',
-  id: 'SubSectionID'
-}]
+@UI.facet: [
+  {
+    // Search Term #OPForm
+    purpose    : #STANDARD,
+    label      : 'FieldGroup (#OPForm)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'OPForm',
+    id: 'SubSectionID'
+  }
+]
 
 // Search Term #ConnectedFields
-@UI.fieldGroup: [{
-  qualifier: 'OPForm',
-  type: #AS_CONNECTED_FIELDS,
-  valueQualifier: 'ConnectedFields',
-  position: 10
-}]
+@UI.fieldGroup: [
+  {
+    qualifier: 'OPForm',
+    type: #AS_CONNECTED_FIELDS,
+    valueQualifier: 'ConnectedFields',
+    position: 10
+  }
+]
 IntegerValue;
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+#### Determining Actions
+
+*Search term:* `#OPDetermineAction`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/determining_action.jpg" title="Determining Action - Object Page" />
+
+Determining actions are used to trigger actions directly using the context of the page in the object page, like an action that completes a process step (e.g. approve, reject). The action button will appear at the footer of the object page. This only works with `@UI.identification` and keyword `determining: true`.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.identification: [
+  // Search Term #OPDetermineAction
+  {
+    type: #FOR_ACTION,
+    label: 'Change Criticality (#OPDetermineAction)',
+    criticality: 'CriticalityCode',
+    dataAction: 'changeCriticality',
+    determining: true
+  }
+]
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
 :arrow_up_small: [Back to Content](#content)
@@ -3103,16 +4064,18 @@ IntegerValue;
 
 ### Forms
 
-#### Form Actions and Navigation
+#### Actions in Section
 
 *Search term:* `#ActionInSection`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_action_section.jpg" title="Action in Section - Object Page" />
 
 Sections can have their own actions, which show up in the upper right corner of the section by default. This is done through annotation `@UI.facet`.
 
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
-@UI.facet: [{
+@UI.facet: [
   // Search Term #OPForm
   {
     purpose    : #HEADER, // or #STANDARD,
@@ -3121,17 +4084,19 @@ Sections can have their own actions, which show up in the upper right corner of 
     targetQualifier: 'OPForm',
     id: 'SubSectionID'
   }
-}]
+]
 
 // Search Term #ActionInSection
-@UI.fieldGroup: [{
-  qualifier: 'OPForm',
-  dataAction: 'changeProgress',
-  type: #FOR_ACTION,
-  emphasized: true,
-  criticality: 'CriticalityCode', 
-  label: 'Change Progress (#ActionInSection)'
-}]
+@UI.fieldGroup: [
+  {
+    qualifier: 'OPForm',
+    dataAction: 'changeProgress',
+    type: #FOR_ACTION,
+    emphasized: true,
+    criticality: 'CriticalityCode', 
+    label: 'Change Progress (#ActionInSection)'
+  }
+]
 LastChangedAt;
 ```
 
@@ -3141,14 +4106,24 @@ LastChangedAt;
 action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 ```
 
-*Search term:* `#SectionNavigation, #FormNavigation`
+:arrow_up_small: [Back to Content](#content)
 
-External or intent based navigations are added using `@UI.fieldGroup`. Depending on the type used (`#FOR_INTENT_BASED_NAVIGATION` or `#WITH_INTENT_BASED_NAVIGATION`), the navigation will either be rendered as a button at the section toolbar or a link.
+---
+
+#### Inline Actions in Form
+
+*Search term:* `#InlineActionInForm`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_form.jpg" title="Inline Action - Form" width="70%" height="70%" />
+
+Forms can also have their own actions, which show up in the upper right corner of the form by default. This is done through annotation `@UI.facet` and `UI.fieldGroup.inline: true`.
 
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
-@UI.facet: [{
+@UI.facet: [
   // Search Term #OPForm
   {
     purpose    : #HEADER, // or #STANDARD,
@@ -3157,8 +4132,59 @@ External or intent based navigations are added using `@UI.fieldGroup`. Depending
     targetQualifier: 'OPForm',
     id: 'SubSectionID'
   }
-}]
+]
 
+// Search Term #InlineActionInForm
+@UI.fieldGroup: [
+  {
+    qualifier: 'OPForm',
+    dataAction: 'changeCriticality',
+    type: #FOR_ACTION,
+    emphasized: true,
+    inline: true, 
+    label: 'Change Criticality (#InlineActionInForm)'
+  }
+]
+LastChangedAt;
+```
+
+> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
+```
+
+:arrow_up_small: [Back to Content](#content)
+
+---
+
+#### Form Navigation
+
+*Search term:* `#SectionNavigation, #FormNavigation`
+
+External or intent based navigations are added in the App using `@UI.fieldGroup`. Depending on the type used (`#FOR_INTENT_BASED_NAVIGATION` or `#WITH_INTENT_BASED_NAVIGATION`), the navigation will either be rendered as a button at the section toolbar or a link.
+
+An intent is the combination of an action and semantic object. There are 2 ways to achieve this.
+
+##### Consumption.semanticObject
+
+Associating the semantic object using `@Consumption.semanticObject` and keyword `semanticObjectAction` in the UI anotation.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.facet: [
+  // Search Term #OPForm
+  {
+    purpose    : #HEADER, // or #STANDARD,
+    label      : 'FieldGroup (#OPForm)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'OPForm',
+    id: 'SubSectionID'
+  }
+]
+
+@Consumption.semanticObject: 'FeatureShowcaseNavigation'
 @UI: {
   fieldGroup: [    
     // Search Term #SectionNavigation ( Button )
@@ -3182,7 +4208,53 @@ External or intent based navigations are added using `@UI.fieldGroup`. Depending
 NavigationID;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Based on Intent](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/25f37dc4567f4287b9bfbdd0040270f1.html)
+##### UI Annotations for Semantic Object
+
+*Search term:* `#UISemanticObject`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+
+Associating the semantic object using keywords `semanticObject, semanticObjectAction` in the UI anotation. 
+
+Additionally you may set the binding if different values are to be used. You can use either `localElement` for a property in the CDS view, or `localParameter` for a CDS parameter.
+
+> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.facet: [
+  // Search Term #HeaderCollectionFacet
+  {
+    purpose: #HEADER,
+    id: 'FacetCollection',
+    type: #COLLECTION
+  },
+  // Search Term #HeaderFieldGroup
+  {
+    parentId   : 'FacetCollection',
+    label      : 'General Data (#HeaderFieldGroup)',
+    type       : #FIELDGROUP_REFERENCE,
+    targetQualifier: 'HeaderData'
+  }
+]
+
+@UI: {
+  fieldGroup: [    
+    // Search Term #UISemanticObject
+    { 
+      qualifier: 'HeaderData',
+      position: 40,
+      label: 'IntentBased Navi (#UISemanticObject)',
+      type: #WITH_INTENT_BASED_NAVIGATION,
+      semanticObject: 'FeatureShowcaseContact',
+      semanticObjectAction: 'manage',
+      semanticObjectBinding: [{ localElement: 'Country', element: 'Country' }]
+    }
+  ]
+}
+ContactID;
+```
+
+More Information: [ABAP RESTful Application Programming Model: Based on Intent](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/based-on-intent)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -3207,12 +4279,14 @@ Secondly the `@UI.facet` annotation needs to be added
 
 ```
 // Search Term #OPTable
-@UI.facet: [{ 
-  purpose: #STANDARD,
-  type: #LINEITEM_REFERENCE,
-  targetElement: '_Grandchild',
-  label: 'Grandchild Entities (1..n)(#OPTable)'
-} ]
+@UI.facet: [
+  { 
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    targetElement: '_Grandchild',
+    label: 'Grandchild Entities (1..n)(#OPTable)'
+  }
+]
 ```
 
 Additionally it is also possible to show a table in a facet using the type `#SELECTIONPRESENTATIONVARIANT_REFERENCE`.
@@ -3279,16 +4353,18 @@ Secondly the `@UI.facet` annotation needs to be added.
 
 ```
 // Search Term #OPTable, #PresentationVariant-Child, #SelectionPresentationVariant-Child, #SelectionVariant-Child
-@UI.facet: [{
-  purpose: #STANDARD,
-  type: #SELECTIONPRESENTATIONVARIANT_REFERENCE,
-  targetElement: '_Child',
-  label: 'Child Entity (1..n)(#OPTable)',
-  id: 'childEntitiesSection'
-}]
+@UI.facet: [
+  {
+    purpose: #STANDARD,
+    type: #SELECTIONPRESENTATIONVARIANT_REFERENCE,
+    targetElement: '_Child',
+    label: 'Child Entity (1..n)(#OPTable)',
+    id: 'childEntitiesSection'
+  }
+]
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Tables](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/b246e0a2044c4921a3fa8d382dfa5d9a.html)
+More Information: [ABAP RESTful Application Programming Model: Tables](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/tables)
 
 :arrow_up_small: [Back to Content](#content)
 
@@ -3320,6 +4396,8 @@ If the section title and the table title are identical or the `@UI.headerInfo` a
 #### Action Overload in Object Page Tables
 
 *Search term:* `#ActionOverload`
+
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/action_overload.jpg" title="Action Overload" />
 
@@ -3396,29 +4474,30 @@ The added actions to the attribute `actions` are shown in the chart toolbar.
 
 ```
 // Search Term #ChartSection
-@UI.chart: [{ 
-  qualifier: 'Test',
-  title: 'Chart (#ChartSection)',
-  chartType: #COLUMN,
-  dimensions: ['Dimensions', 'CriticalityCode'],
-  measures: ['MaxAmount'],
-  dimensionAttributes: [
-    { 
-      dimension: 'Dimensions', 
-      role: #CATEGORY 
-    },
-    { 
-      dimension: 'CriticalityCode', 
-      role: #CATEGORY 
-    }
-  ],
-  measureAttributes: [
-    { 
-      measure: 'MaxAmount',
-      role: #AXIS_1
-    }
-  ],
-  actions: [{ type: #FOR_ACTION, dataAction: 'updateChart', label: 'Action at Chart' }]
+@UI.chart: [
+  { 
+    qualifier: 'Test',
+    title: 'Chart (#ChartSection)',
+    chartType: #COLUMN,
+    dimensions: ['Dimensions', 'CriticalityCode'],
+    measures: ['MaxAmount'],
+    dimensionAttributes: [
+      { 
+        dimension: 'Dimensions', 
+        role: #CATEGORY 
+      },
+      { 
+        dimension: 'CriticalityCode', 
+        role: #CATEGORY 
+      }
+    ],
+    measureAttributes: [
+      { 
+        measure: 'MaxAmount',
+        role: #AXIS_1
+      }
+    ],
+    actions: [{ type: #FOR_ACTION, dataAction: 'updateChart', label: 'Action at Chart' }]
   }
 ]
 ```
@@ -3429,13 +4508,15 @@ Lastly the chart needs to be added to the `@UI.facet` annotation. ***This sectio
 
 ```
 // Search term #ChartSection
-@UI.facet: [{
-  id: 'chart',
-  purpose: #STANDARD,
-  type: #CHART_REFERENCE,
-  targetElement: '_Chart',
-  label: 'Chart (#ChartSection)'
-}]
+@UI.facet: [
+  {
+    id: 'chart',
+    purpose: #STANDARD,
+    type: #CHART_REFERENCE,
+    targetElement: '_Chart',
+    label: 'Chart (#ChartSection)'
+  }
+]
 ```
 
 For semantic coloring of a dimension, the dimension property "CriticalityCode" is annotated with `@UI.valueCriticality`, where possible values of the property are matched against a criticality.
@@ -3461,11 +4542,11 @@ For semantic coloring of a dimension, the dimension property "CriticalityCode" i
 CriticalityCode;
 ```
 
-More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
+More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
 ## License
-Copyright (c) 2022 - 2023 SAP SE or an SAP affiliate company. All rights reserved. This project is licensed under the SAP Sample Code License except as noted otherwise in the [LICENSE](../../blob/main/LICENSES/Apache-2.0.txt) file.
+Copyright (c) 2022 - 2023 SAP SE or an SAP affiliate company. All rights reserved. This project is licensed under the SAP Sample Code License except as noted otherwise in the [LICENSE](../blob/main/LICENSES/Apache-2.0.txt) file.
