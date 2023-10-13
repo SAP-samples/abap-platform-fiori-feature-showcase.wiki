@@ -134,7 +134,7 @@ Alternatively, you can search for an annotation here, get the search term, and u
 
 *Search term:* `#IANATimezone`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone.jpg" title="IANA Timezone" />
 
@@ -351,7 +351,7 @@ More Information: [ABAP RESTful Application Programming Model - Providing Value 
 
 *Search term:* `#useForValidationVH`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/use_for_validation.jpg" title="Value Help as Input Validation" width="50%" height="50%" />
 
@@ -566,7 +566,7 @@ More Information: [ABAP RESTful Application Programming Model - Actions](https:/
 
 ### Datafield WithAction
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 An action that is tied to a data value, which would be rendered as a hyperlink. Therefore it is crucial to specify the annotation at the desired element which has the data value. Whether the action button is to be in the list report or object page, line item or section, this largely depends on the respective UI annotation you use.
 
@@ -622,7 +622,7 @@ criticality_code : abap.int4;
 
 ### Label for Action Parameter
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/data_element.jpg" title="Label from Data Element" />
 
@@ -655,7 +655,7 @@ progress : abap.int4;
 
 *Search term:* `#IANATimezoneAParameter`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone_aparam.jpg" title="IANA Timezone in Action Parameter" />
 
@@ -746,7 +746,7 @@ SAPTimezone;
 
 *Search term:* `#MandatoryParameter`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/mandatory_execute.jpg" title="Mandatory Action Parameter" />
 
@@ -970,7 +970,7 @@ annotate entity /DMO/FSA_C_RootTP with
 
 *Search term:* `#QuickView`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 A quick view is a pop up that shows more information, when you click on an entry in a column or an object page. Typically, it is used in combination with one-to-one or zero-to-one associations. By clicking on the link, more information about the associated entity can be displayed. 
 
@@ -1025,7 +1025,7 @@ define view entity /DMO/FSA_I_Navigation
 
 *Search term:* `#QuickViewNullValueIndicator`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview-nullvalue.jpg" title="QuickView - NullValueIndicator" />
 
@@ -1150,7 +1150,7 @@ The file will be exported to your Downloads folder for both Windows and MacOS.
 
 *Search term:* `#LeadingEntity`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/leading_entity.jpg" title="Leading Entity" />
 
@@ -1342,7 +1342,7 @@ More information: [ABAP RESTful Application Programming Model - Actions](https:/
 
 *Search term:* `#InlineActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_line_item.jpg" title="Inline Action - Line Item" />
 
@@ -1382,7 +1382,7 @@ action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 
 *Search term:* `#CopyActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/copy_action_line_item.jpg" title="Copy Action - Line Item" />
 
@@ -1451,7 +1451,7 @@ More information: [ABAP RESTful Application Programming Model - Based on Intent]
 
 *Search term:* `#WithActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_lineitem.jpg" title="Datafield WithAction in Line Item" />
 
@@ -1920,7 +1920,7 @@ More Information: [ABAP RESTful Application Programming Model - Contact Data](ht
 
 *Search term:* `#QuickViewTable`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview_table.jpg" title="QuickView - Table" width="70%" height="70%" />
 
@@ -2334,7 +2334,7 @@ Region,
 
 *Search term:* `#SideEffects, #SideEffectsSection`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 Side Effects annotations specify to the UI, which targets to be refreshed in order to show updated values that arises from field changes, actions, or determine actions. Side effects are defined in the behaviour definition. There are a variety of ways to annotate side effects by combining the triggers and the affected components, and a few examples are shown in the app:
 
@@ -3544,7 +3544,7 @@ More Information on data modelling for Large Object: [ABAP RESTful Application P
 
 *Search term:* `#OPCopyAction`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_copy_action.jpg" title="Copy Action - Object Page" width="60%" height="60%" />
 
@@ -3615,13 +3615,11 @@ More Information: [ABAP RESTful Application Programming Model: Action Implementa
 
 *Search term:* `#DynamicCRUD`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/update_hidden.jpg" title="Update Hidden" width="80%" height="80%" />
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/upd_del_hidden.jpg" title="Update and Delete Hidden" width="80%" height="80%" />
-
-# 
 
 The visibility of the "Edit", "Create" and "Delete" buttons in the Object Page can be dynamically adjusted. For example the delete operation can be dependent on a property of the entity, through the annotation `@UI.deleteHidden`. Fixed values true or false are also possible.
 
@@ -3641,7 +3639,7 @@ The visibility of the "Edit", "Create" and "Delete" buttons in the Object Page c
 
 *Search term:* `#WithActionInOP`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_op.jpg" title="Datafield WithAction in Object Page" width="50%" height="50%" />
 
@@ -3897,18 +3895,18 @@ A presentation variant defines how the result of a queried collection of entitie
 ]
 ```
 
-To use presentation variant for a child entity in the object page, it is necessary to annotate `@UI.facet` with the correct type in the root entity: `#SELECTIONPRESENTATIONVARIANT_REFERENCE` or `#PRESENTATIONVARIANT_REFERENCE` instead of `#LINEITEM_REFERENCE`.
+To use presentation variant for a child entity in the object page, it is necessary to annotate `@UI.facet` with the correct type in the root entity: `#PRESENTATIONVARIANT_REFERENCE` instead of `#LINEITEM_REFERENCE`.
 
 > :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
-// Search Term #OPTable, #PresentationVariant-Child, #SelectionPresentationVariant-Child, #SelectionVariant-Child
+// Search Term #OPTable, #PresentationVariant-Child
 @UI.facet: [
   {
     purpose: #STANDARD,
-    type: #SELECTIONPRESENTATIONVARIANT_REFERENCE,
+    type: #RESENTATIONVARIANT_REFERENCE,
     targetElement: '_Child',
-    targetQualifier: 'ChildSP',
+    targetQualifier: 'pVariant',
     label: 'Child Entity (1..n)(#OPTable)',
     id: 'childEntitiesSection'
   }
@@ -4031,7 +4029,7 @@ IntegerValue;
 
 *Search term:* `#OPDetermineAction`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/determining_action.jpg" title="Determining Action - Object Page" />
 
@@ -4114,7 +4112,7 @@ action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 
 *Search term:* `#InlineActionInForm`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_form.jpg" title="Inline Action - Form" width="70%" height="70%" />
 
@@ -4212,7 +4210,7 @@ NavigationID;
 
 *Search term:* `#UISemanticObject`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 Associating the semantic object using keywords `semanticObject, semanticObjectAction` in the UI anotation. 
 
@@ -4397,7 +4395,7 @@ If the section title and the table title are identical or the `@UI.headerInfo` a
 
 *Search term:* `#ActionOverload`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) onwards.
+:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/action_overload.jpg" title="Action Overload" />
 
