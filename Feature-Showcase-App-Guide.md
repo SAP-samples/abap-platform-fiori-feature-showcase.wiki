@@ -1,3 +1,6 @@
+> [!TIP]  
+> A newer version of the Guide is also available, separated into 6 files. Please refer to [README](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/blob/main/README.md).
+
 Tips on how to use this Guide:
 
 When you see a feature that you would like to implement, copy or take note of the search term (e.g., **#SearchTermExample**) and perform a search here. You will be presented with 
@@ -10,131 +13,14 @@ When you see a feature that you would like to implement, copy or take note of th
 
 Alternatively, you can search for an annotation here, get the search term, and use it to locate the UI feature in the app. If the annotation cannot be found, it could simply mean that it is not showcased in the current release.
 
-# Content
-- [General Features](#general-features)
-  - [Using IANA Timezones](#using-iana-timezones)
-  - [Value Help](#value-help)
-    - [useForValidation](#useforvalidation)
-  - [Feature Control](#feature-control)
-    - [Static Feature Control](#static-feature-control)
-    - [Dynamic Feature Control](#dynamic-feature-control)
-  - [Actions](#actions)
-    - [Datafield ForAction](#datafield-foraction)
-    - [Datafield WithAction](#datafield-withaction)
-    - [Value Help for action parameter](#value-help-for-action-parameter)
-    - [Default Value for action parameter](#default-value-for-action-parameter)
-    - [Label for Action Parameter](#label-for-action-parameter)
-    - [Using IANA Timezone in Action Parameter](#using-iana-timezone-in-action-parameter)
-    - [Mandatory Parameter](#mandatory-parameter)
-  - [Recommended Data Types](#recommended-data-types)
-  - [Setting up QuickView](#setting-up-quickview)
-    - [QuickView with non-UUID key - NullValueIndicator](#quickview-with-non-uuid-key---nullvalueindicator)
-  - [Export List Report to PDF](#export-list-report-to-pdf)
-  - [Leading Entity](#leading-entity)
-- [List Report](#list-report)
-  - [List Report - Header Area](#list-report---header-area)
-    - [Define Filters](#define-filters)
-      - [Default Values](#default-values)
-      - [Hide Filters](#hide-filters)
-      - [Filter Facets](#filter-facets)
-      - [Selection Fields](#selection-fields)
-  - [List Report - Content Area](#list-report---content-area)
-    - [Configuring Tables](#configuring-tables)
-      - [Actions - List](#actions---list)
-        - [Actions in Toolbar](#actions-in-toolbar)
-        - [Inline Actions in Line Item](#inline-actions-in-line-item)
-        - [Copy Action in Line Item](#copy-action-in-line-item)
-        - [Navigation Button](#navigation-button)
-        - [Datafield WithAction in Line Item](#datafield-withaction-in-line-item)
-      - [Presentation Variant - List Report](#presentation-variant---list-report)
-      - [Selection Variant - List Report](#selection-variant---list-report)
-      - [Selection Presentation Variant - List Report](#selection-presentation-variant---list-report)
-      - [Defining the Default Sort Order](#defining-the-default-sort-order)
-      - [Highlighting Line Items Based on Criticality](#highlighting-line-items-based-on-criticality)
-      - [Adding a Rating Indicator to a Table](#adding-a-rating-indicator-to-a-table)
-      - [Adding a Progress Indicator to a Table](#adding-a-progress-indicator-to-a-table)
-      - [Adding a Smart Micro Chart to a Table](#adding-a-smart-micro-chart-to-a-table)
-        - [Bullet Micro Chart - Table](#bullet-micro-chart---table)
-        - [Radial Micro Chart - Table](#radial-micro-chart---table)
-      - [Adding a Contact Quick View to a Table](#adding-a-contact-quick-view-to-a-table)
-      - [Adding a Quick View to a Table](#adding-a-quick-view-to-a-table)
-      - [Adding Multiple Fields to one Column in a Table](#adding-multiple-fields-to-one-column-in-a-table)
-      - [Adding Images to a Table](#adding-images-to-a-table)
-      - [Adding Currency or UoM Fields to a Table](#adding-currency-or-uom-fields-to-a-table)
-      - [Adding Large Object/Stream Property to a Table](#adding-large-objectstream-property-to-a-table)
-      - [Adding Navigation with URL to a Table](#adding-navigation-with-url-to-a-table)
-- [Object Page](#object-page)
-  - [Object Page - General Features](#object-page---general-features)
-    - [Annotations for Data Fields](#annotations-for-data-fields)
-      - [Communication Properties](#communication-properties)
-      - [Time and Date](#time-and-date)
-      - [Multi line Text](#multi-line-text)
-      - [Collective Value Help](#collective-value-help)
-    - [Side Effects](#side-effects)
-      - [Field affects field](#field-affects-field)
-      - [Field affects entity](#field-affects-entity)
-      - [Action affects field](#action-affects-field)
-      - [Action affects permission](#action-affects-permission)
-      - [Action affects entity](#action-affects-entity)
-      - [Determine action executed on field affects messages](#determine-action-executed-on-field-affects-messages)
-      - [Determine action executed on entity affects messages](#determine-action-executed-on-entity-affects-messages)
-  - [Object Page - Header Area](#object-page---header-area)
-    - [Title and Subtitle](#title-and-subtitle)
-    - [Header Facets](#header-facets)
-    - [Header Field Group Facet](#header-field-group-facet)
-    - [Handling Semantic Key Fields](#handling-semantic-key-fields)
-    - [Plain Text](#plain-text)
-    - [Address Facet](#address-facet)
-    - [Data Points](#data-points)
-      - [Rating](#rating)
-      - [Progress](#progress)
-      - [Key Value](#key-value)
-    - [Micro Chart Facet](#micro-chart-facet)
-      - [Area Micro Chart](#area-micro-chart)
-      - [Bullet Micro Chart](#bullet-micro-chart)
-      - [Radial Micro Chart](#radial-micro-chart)
-      - [Line Micro Chart](#line-micro-chart)
-      - [Column Micro Chart](#column-micro-chart)
-      - [Harvey Micro Chart](#harvey-micro-chart)
-      - [Stacked Bar Micro Chart](#stacked-bar-micro-chart)
-      - [Comparison Micro Chart](#comparison-micro-chart)
-    - [Large Object/Stream Property](#large-objectstream-property)
-    - [Actions - Object Page Header Area](#actions---object-page-header-area)
-      - [Copy Action in Object Page](#copy-action-in-object-page)
-      - [Regular Actions](#regular-actions)
-      - [Hide Standard Operations](#hide-standard-operations)
-      - [Datafield WithAction in Object Page](#datafield-withaction-in-object-page)
-  - [Object Page - Content Area](#object-page---content-area)
-    - [Object Page - Content Area - General Features](#object-page---content-area---general-features)
-      - [Nested Tabs](#nested-tabs)
-      - [Displaying Text instead of ID](#displaying-text-instead-of-id)
-      - [Hiding Features](#hiding-features)
-      - [Preview](#preview)
-      - [Multi Input Field](#multi-input-field)
-      - [Presentation Variant - Object Page](#presentation-variant---object-page)
-      - [Selection Variant - Object Page](#selection-variant---object-page)
-      - [Selection Presentation  Variant - Object Page](#selection-presentation-variant---object-page)
-      - [Connected Fields](#connected-fields)
-      - [Determining Actions](#determining-actions)
-    - [Forms](#forms)
-      - [Actions in Section](#actions-in-section)
-      - [Inline Actions in Form](#inline-actions-in-form)
-      - [Form Navigation](#form-navigation)
-        - [Consumption.semanticObject](#consumptionsemanticobject)
-        - [UI Annotations for Semantic Object](#ui-annotations-for-semantic-object)
-    - [Table](#table)
-      - [Adding Titles to Object Page Tables](#adding-titles-to-object-page-tables)
-      - [Action Overload in Object Page Tables](#action-overload-in-object-page-tables)
-    - [Chart](#chart)
-
-
 # General Features
 
 ## Using IANA Timezones
 
 *Search term:* `#IANATimezone`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone.jpg" title="IANA Timezone" />
 
@@ -144,9 +30,10 @@ The conversion of the timezone is happening at the backend, while the timestamp 
 
 This feature is also available for use with [action/function parameters](#using-iana-timezone-in-action-parameter).
 
-In the following example, changing the `SAPTimezone` field will also change `IANATimezone` and `IANATimestamp`, which are both shown in IANA standard and changing `Timestamp` will change `IANATimestamp` automatically. This is achieved via [side effect](#field-affects-field).
+In the following example, changing the `SAPTimezone` field will also change `IANATimezone` and `IANATimestamp`, which are both shown in IANA standard and changing `Timestamp` will change `IANATimestamp` automatically. This is achieved via [side effect](/04_object_page_general.md#field-affects-field).
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #IANATimezone
@@ -163,7 +50,8 @@ Timestamp as IANATimestamp,
 // End Search Term #IANATimezone
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #IANATimezone
@@ -229,7 +117,8 @@ IANATimestamp;
 
 Side effects for timezone
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -241,8 +130,6 @@ define behavior for /DMO/FSA_R_RootTP alias Root
   }
 }
 ```
-
-:arrow_up_small: [Back to Content](#content)
 
 ---
 
@@ -256,7 +143,8 @@ The additional binding defines a second condition for the value help on the same
 
 Usage: **#Result**: The referenced element or parameter in `localElement` or `localParameter` is filled with the value provided by the value help. When creating an instance, you can fill various fields with this option.
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #ValueHelps
@@ -289,7 +177,8 @@ ContactID,
 
 You can influence what is shown in the value help using `@Consumption.valueHelpDefault.display`. In the example below, everything except for ID (Name), phone, country, street, city and postcode would be hidden in the value help.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Contact**
+> [!NOTE] 
+> Source: Source: CDS View **/DMO/FSA_I_Contact**
 
 ```
 define view entity /DMO/FSA_I_Contact
@@ -332,7 +221,8 @@ define view entity /DMO/FSA_I_Contact
 
 For smaller collections of possible values in the value help, it might be a good idea to have a dropdown instead of a dialog to choose the value. This can be achieved with the `@ObjectModel : { resultSet.sizeCategory: #XS }`
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Criticality**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Criticality**
 
 ```
 @ObjectModel : { resultSet.sizeCategory: #XS }
@@ -343,15 +233,14 @@ define view entity /DMO/FSA_I_Criticality
 
 More Information: [ABAP RESTful Application Programming Model - Providing Value Help](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/providing-value-help)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### useForValidation
 
 *Search term:* `#useForValidationVH`
 
-:bulb: Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/use_for_validation.jpg" title="Value Help as Input Validation" width="50%" height="50%" />
 
@@ -359,13 +248,14 @@ To mark a value help as an input validator, one can use the keyword `useForValid
 
 It is good practice to use the keyword `qualifier` for every value help, even if the field only has one. If you have defined more than one value help at a field, `useForValidation` might not work correctly if you have forgotten to use qualifiers, as UI would not be able to determine which value help is to be used for validation.
 
-This keyword does not work for [collective value helps](#collective-value-help).
+This keyword does not work for [collective value helps](/04_object_page_general.md#collective-value-help).
 
 :bulb: If you have a draft-enabled app, using this annotation prevents an invalid value from being saved to draft. A refresh of the page will clear the user input.
 
 :bulb: Another alternative to this annotation would be to use a drop down list with `@ObjectModel : { resultSet.sizeCategory: #XS }`, if there are not too many available choices. 
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #useForValidationVH
@@ -377,8 +267,6 @@ This keyword does not work for [collective value helps](#collective-value-help).
 Region,
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ## Feature Control
@@ -389,7 +277,8 @@ Region,
 
 Each field can have specific access restrictions, defined in the behaviour definition. If the access restriction is always the same for each instance, you can use static feature control. Some examples/possible combinations are described here:
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -419,8 +308,6 @@ There are 2 different types of readonly:
 
 More Information: [ABAP RESTful Application Programming Model - Static Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#static-feature-control)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### Dynamic Feature Control
@@ -431,7 +318,8 @@ More Information: [ABAP RESTful Application Programming Model - Static Feature C
 
 Each field can have specific access restrictions, defined in the behaviour definition and behaviour implementation. If the access restriction depends on a certain condition, you can implement the feature control dynamically.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -441,7 +329,8 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 }
 ```
 
-> :information_source: Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
 
 ```
 METHOD get_instance_features.
@@ -464,7 +353,8 @@ The annotation in $metadata is `<Annotation Term="SAP__common.FieldControl" Path
 
 For dynamic control of operations and actions, the option (features: instance) must be added to the operation or action.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -475,7 +365,8 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 }
 ```
 
-> :information_source: Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
 
 ```
 METHOD get_instance_features.
@@ -501,8 +392,6 @@ The delete operation and action `ChangeProgress` will be disabled if the fields 
 
 More Information: [ABAP RESTful Application Programming Model - Dynamic Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#dynamic-feature-control)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ## Actions
@@ -513,7 +402,8 @@ An action that is defined via Datafield ForAction is not tied to a specific data
 
 The keyword to use for this is `type: #FOR_ACTION` in `@UI.lineItem`, `@UI.fieldGroup`, etc.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -551,7 +441,8 @@ The keyword to use for this is `type: #FOR_ACTION` in `@UI.lineItem`, `@UI.field
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
@@ -560,23 +451,20 @@ action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 
 More Information: [ABAP RESTful Application Programming Model - Actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/actions-764a55ef6a63467ea9ee8f8e5ac87329)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### Datafield WithAction
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 An action that is tied to a data value, which would be rendered as a hyperlink. Therefore it is crucial to specify the annotation at the desired element which has the data value. Whether the action button is to be in the list report or object page, line item or section, this largely depends on the respective UI annotation you use.
 
 The keyword to use for this is `type: #WITH_ACTION` in `@UI.lineItem`, `@UI.fieldGroup`, `@UI.identification`.
 
 More Information: 
-- [List Report - Content Area - Datafield WithAction in Line Item](#datafield-withaction-in-line-item)
-- [Object Page - Header Area - Datafield WithAction in Object Page](#datafield-withaction-in-object-page)
-
-:arrow_up_small: [Back to Content](#content)
+- [List Report - Content Area - Datafield WithAction in Line Item](/03_list_report_content.md#datafield-withaction-in-line-item)
+- [Object Page - Header Area - Datafield WithAction in Object Page](/05_object_page_header.md#datafield-withaction-in-object-page)
 
 ---
 
@@ -588,7 +476,8 @@ More Information:
 
 Often properties of an entity have value helps, so that creating a new entity is easier and wrong inputs are reduced. Value helps for action parameters are also possible.
 
-> :information_source: Source: CDS Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
+> [!NOTE] 
+> Source: CDS Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
 
 ```
 // Search Term #ValueHelpParameter
@@ -598,8 +487,6 @@ criticality_code : abap.int4;
 
 This can be achieved, by just annotating the parameter with `@Consumption.valueHelpDefinition`. 
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### Default Value for action parameter
@@ -608,7 +495,8 @@ This can be achieved, by just annotating the parameter with `@Consumption.valueH
 
 With the annotation `@UI.defaultValue` a default value for the parameter is set. A fixed string value can be given or a property from the entity can be reference using syntax `#( 'ELEMENT_OF_REFERENCED_ENTITY: <field_name>' )`.
 
-> :information_source: Source: CDS Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
+> [!NOTE] 
+> Source: CDS Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
 
 ```
 // Search Term #ParameterDefaultValue
@@ -616,13 +504,12 @@ With the annotation `@UI.defaultValue` a default value for the parameter is set.
 criticality_code : abap.int4;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### Label for Action Parameter
 
-:bulb: Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only shown in the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/data_element.jpg" title="Label from Data Element" />
 
@@ -632,7 +519,8 @@ An action parameter now inherits the text label from the underlying data element
 
 Label from data element:
 
-> :information_source: Source: Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_ChangeCriticalityP**
 
 ```
 criticality_code : /dmo/fsa_criticality;
@@ -640,14 +528,13 @@ criticality_code : /dmo/fsa_criticality;
 
 Label from annotation: 
 
-> :information_source: Source: Abstract Entity **/DMO/FSA_D_ChangeProgressP**
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_ChangeProgressP**
 
 ```
 @EndUserText.label: 'Change Progress'
 progress : abap.int4;
 ```
-
-:arrow_up_small: [Back to Content](#content)
 
 ---
 
@@ -655,7 +542,8 @@ progress : abap.int4;
 
 *Search term:* `#IANATimezoneAParameter`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/timezone_aparam.jpg" title="IANA Timezone in Action Parameter" />
 
@@ -667,7 +555,8 @@ This feature is also available for [general use](#using-iana-timezones).
 
 In the following example, the action `overwriteTimezone` expects a timezone input. Choosing a value using the value help will fill in the `IANA Timezone` as well. 
 
-> :information_source: Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
 
 ```
 @EndUserText.label: 'Oerwrite Timezone parameter'
@@ -686,7 +575,8 @@ define root abstract entity /DMO/FSA_D_OverwriteTimezoneP
 }
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -698,7 +588,8 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 }
 ```
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #IANATimezone
@@ -706,7 +597,8 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 SAPTimezone,
 ```
 
-> :information_source: Source: Metadata Extention **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extention **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #IANATimezone
@@ -738,15 +630,14 @@ SAPTimezone,
 SAPTimezone;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### Mandatory Parameter
 
 *Search term:* `#MandatoryParameter`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/mandatory_execute.jpg" title="Mandatory Action Parameter" />
 
@@ -754,7 +645,8 @@ It is possible to define mandatory parameters for action/functions but to do thi
 
 In this example, the field `sap_timezone` should be a mandatory parameter and will be marked with a red asterisk (*) . The keyword to use is `mandatory:execute`, to be marked at the field in the behaviour definition.
 
-> :information_source: Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_OverwriteTimezoneP**
 
 ```
 @EndUserText.label: 'Oerwrite Timezone parameter'
@@ -775,7 +667,8 @@ define root abstract entity /DMO/FSA_D_OverwriteTimezoneP
 
 Important keywords for the behaviour definition are `abstract`, `with hierarchy;` and `with control`.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_D_OverwriteTimezoneP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_D_OverwriteTimezoneP**
 
 ```
 abstract;
@@ -788,7 +681,8 @@ define behavior for /DMO/FSA_D_OverwriteTimezoneP with control
 }
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -802,7 +696,200 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 
 More information: [ABAP RESTful Application Programming Model - Modeling Parameters for Non-Standard Operations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/modeling-parameters-for-non-standard-operations#modeling-parameters)
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+### Default Values Function
+
+*Search term:* `#DefaultFunctionForCreate, #DefaultFunctionForAction, #DefaultFunctionForCBA`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+With a default values function you can default the input parameters for actions, functions, as well as create and create-by-association operations, similar to the annotation `@UI.defaultValue` (see [Default Value for action parameter](#default-value-for-action-parameter)). The difference here is, with default values function you can specify the values using more complicated coding.
+
+The general rules are:
+- Function name must begin with `GetDefaultsFor`
+- Function name must be unique within the current BDEF
+- In certain cases, external names can be given
+- Key word is `{default function GetDefaultsForxxx;}` behind the respective operation
+
+The importing parameter and the return type of the function need not be specified, as they will be derived by the framework from the respective actions/operations. If you have a projection layer, it is necessary to expose the default values function too in the projection BDEF.
+
+#### create
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/default_function_create.jpg" width="50%" height="50%" title="Default Values Function for Create" />
+
+In this example, the property `StringProperty`, which is a mandatory input for create, will be prefilled with the value `Default Value for Root Create`.
+
+Further rules:
+- Function name after the keyword `default function` is optional. When specified it **must** be `GetDefaultsForCreate`
+- External name is not possible
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  // Search Term #DefaultFunctionForCreate
+  create { default function GetDefaultsForCreate; }
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_C_RootTP**
+
+```
+define behavior for /DMO/FSA_C_RootTP alias Root
+...
+{
+  use create;
+  use function GetDefaultsForCreate;
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+METHODS GetDefaultsForCreate FOR READ
+  IMPORTING keys FOR FUNCTION Root~GetDefaultsForCreate RESULT result.
+
+METHOD GetDefaultsForCreate.
+  result = VALUE #( FOR key IN keys
+                      ( %cid    = key-%cid
+                        %param  = VALUE #( StringProperty = 'Default Value for Root Create' ) ) ).
+ENDMETHOD.
+```
+
+#### create-by-association
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/default_function_cba.jpg" width="50%" height="50%" title="Default Values Function for Create-By-Association" />
+
+In this example, the property `StringProperty`, which is a mandatory input for Child create, will be prefilled with the value `Default Value for Child Create`. Property `FieldWithPercent` will also be prefilled to avoid triggering a validation error when saving (this is not shown in the pop up during create, but the code can be found in the behaviour implementation).
+
+Further rules:
+- `default function` must be specified in combination with create within curly brackets for an association.
+- External name is possible
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  // Search Term #DefaultFunctionForCBA
+  association _Child { create { default function GetDefaultsForChild external 'GetDefaultsForCreateByAssociation'; } with draft; }
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_C_RootTP**
+
+```
+define behavior for /DMO/FSA_C_RootTP alias Root
+...
+{
+  use association _Child { create; with draft; }
+  use function GetDefaultsForChild;
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+METHODS GetDefaultsForChild FOR READ
+  IMPORTING keys FOR FUNCTION Root~GetDefaultsForChild RESULT result.
+
+METHOD GetDefaultsForCreate.
+  result = VALUE #( FOR key IN keys
+                      ( %tky    = key-%tky
+                        %param  = VALUE #( StringProperty = 'Default Value for Child Create'
+                                          FieldWithPercent = '1.0' ) ) ).
+ENDMETHOD.
+```
+
+#### action/function
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/default_function_action.jpg" width="75%" height="75%" title="Default Values Function for Action" />
+
+In this example, the property `valid_to` in input parameter `/DMO/FSA_D_SelectInstanceP` will be prefilled with a date. This date will in turn be used as a filter for the value help of `Semantic Key`.
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/default_function_vh.jpg" width="75%" height="75%" title="Usage of Defaulted Value for Value Help" />
+
+Further rules:
+- The action/function must specify an input parameter. Flat, deep, and deep table parameters are supported.
+- External name is possible
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  // Search Term #DefaultFunctionForAction
+  action ( features : instance ) selectInstance parameter /DMO/FSA_D_SelectInstanceP { default function GetDefaultsForSelectInstance; }
+
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_C_RootTP**
+
+```
+define behavior for /DMO/FSA_C_RootTP alias Root
+...
+{
+  use action selectInstance;
+  use function GetDefaultsForSelectInstance;
+}
+```
+
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_SelectInstanceP**
+
+```
+// Search Term #DefaultFunctionForAction
+define abstract entity /DMO/FSA_D_SelectInstanceP
+{
+  @Consumption.valueHelpDefinition: [{ entity: { name: '/DMO/FSA_RootVH' , element: 'StringProperty' },
+                                       additionalBinding: [{ element: 'ValidTo',
+                                                             localElement: 'valid_to',
+                                                             usage: #FILTER }] }]
+  @EndUserText.label: 'Semantic Key'
+  string_property : abap.char(256)  ;
+  
+  @EndUserText.label: 'Valid To'
+  valid_to: abap.dats;
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+METHODS GetDefaultsForSelectInstance FOR READ
+  IMPORTING keys FOR FUNCTION Root~GetDefaultsForSelectInstance RESULT result.
+
+METHOD GetDefaultsForSelectInstance.
+  DATA: lv_validto TYPE d.
+
+  SELECT SINGLE validto
+      FROM /DMO/FSA_RootVH
+      WHERE validto IS NOT INITIAL
+      INTO @DATA(lv_validto).
+
+    result = VALUE #( FOR key IN keys
+                      ( %tky    = key-%tky
+                        %param  = VALUE #( valid_to = lv_validto ) ) ).
+ENDMETHOD.
+```
+
+More information: [ABAP RESTful Application Programming Model - Operation Defaulting](https://help.sap.com/docs/abap-cloud/abap-rap/operation-defaulting)
 
 ---
 
@@ -814,7 +901,8 @@ More information: [ABAP RESTful Application Programming Model - Modeling Paramet
 
 To define the data model of our business object, we have to create tables to store the data that the CDS view is built upon. For the backend to derive the correct data types for oData, there is a list of recommended, released built in ABAP types and data elements that you can use. There are used in the app and can be seen in the Object Page under `Data Types(#RecommendedDataTypesSection)`.
 
-> :information_source: Source: Database Table **/DMO/FSA_Root_A**
+> [!NOTE] 
+> Source: Database Table **/DMO/FSA_Root_A**
 
 ```
 define table /dmo/fsa_root_a {
@@ -859,7 +947,8 @@ define table /dmo/fsa_root_a {
 }
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 annotate entity /DMO/FSA_C_RootTP with
@@ -962,21 +1051,21 @@ annotate entity /DMO/FSA_C_RootTP with
 }
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ## Setting up QuickView
 
 *Search term:* `#QuickView`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 A quick view is a pop up that shows more information, when you click on an entry in a column or an object page. Typically, it is used in combination with one-to-one or zero-to-one associations. By clicking on the link, more information about the associated entity can be displayed. 
 
 To enable a quick view facet, the association entity needs to be annotated with `@UI.facet` with `type: #QUICK_VIEW`. For a better looking header of the quick view, the association entity gets typically annotated with `@UI.headerInfo`. Additionally, the key value can be replaced with another text property using `@ObjectModel.text.element`, so that the column is readable.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Navigation**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Navigation**
 
 ```
 @UI.headerInfo: {
@@ -1017,21 +1106,21 @@ define view entity /DMO/FSA_I_Navigation
 }
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ### QuickView with non-UUID key - NullValueIndicator
 
 *Search term:* `#QuickViewNullValueIndicator`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview-nullvalue.jpg" title="QuickView - NullValueIndicator" />
 
 When your associated entity (QuickView entity) has a key that is non-UUID, a referential constraint for the association does not get generated automatically. To do so, a property needs to act as a null value indicator for the QuickView property, similar to a value control property, using the annotation `@Semantics.nullValueIndicatorFor`.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Root**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
 
 ```
 define view entity /DMO/FSA_I_Root
@@ -1052,7 +1141,8 @@ define view entity /DMO/FSA_I_Root
 
 Then setup your QuickView entity as usual.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Criticality**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Criticality**
 
 ```
 define view entity /DMO/FSA_I_Criticality
@@ -1091,7 +1181,8 @@ key code  as Code,
 
 And finally add your QuickView property to your app, in this example, using fieldgroup.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -1124,13 +1215,12 @@ And finally add your QuickView property to your app, in this example, using fiel
 CriticalityCode; // Property for QuickView link
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
 ## Export List Report to PDF
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2022](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2022) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2022](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2022) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/export_as.jpg" title="Export as.." width="50%" height="50%"/>
 
@@ -1142,7 +1232,20 @@ To control which columns are to be exported, first adjust your List Report View 
 
 The file will be exported to your Downloads folder for both Windows and MacOS.
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+## Export Treeview to PDF
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/export_treeview.jpg" title="Export Treeview" width="50%" height="50%"/>
+
+It is possible to download a treeview in the format PDF/A without any additional configuration. Take note that not all data types are supported, i.e. Stream properties are ignored.
+
+To control which columns are to be exported, first adjust your treeview settings and select the columns to be shown. Then click the Dropdown button, which is next to the Export File button and choose `Export As...`, or use the shortcut key Ctrl+Shift+E. Select the format `Portable Document Format (*.pdf)` in the popup box and additional settings will appear. Click the `Export` button to start your download.
+
+The file will be exported to your Downloads folder for both Windows and MacOS.
 
 ---
 
@@ -1150,13 +1253,15 @@ The file will be exported to your Downloads folder for both Windows and MacOS.
 
 *Search term:* `#LeadingEntity`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/leading_entity.jpg" title="Leading Entity" />
 
 In a service definition, it is possible to annotate the leading entity of a service binding using annotation `@ObjectModel.leadingEntity.name`. This will make it easier for a user to find the starting node to start the app preview in a service binding. The leading node will have a tiny 'L' at the entity.
 
-> :information_source: Source: Service Definition **/DMO/UI_FeatureShowcaseApp**
+> [!NOTE] 
+> Source: Service Definition **/DMO/UI_FeatureShowcaseApp**
 
 ```
 @ObjectModel.leadingEntity.name: '/DMO/FSA_C_RootTP'
@@ -1164,23 +1269,178 @@ define service /DMO/UI_FeatureShowcaseApp {
 ...
 ```
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+## AdaptationHidden
+
+*Search term:* `UI.adaptationHidden`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+> [!IMPORTANT]
+> UI Adaptation is only possible with deployed apps. Therefore some features of this annotation cannot be showcased in the Feature Showcase App app preview, unless stated otherwise.
+
+UI adaptation is a feature of SAPUI5 flexibility that allows key users without technical knowledge to easily make UI changes for all users of an app, end users to personalize controls, and developers to extend the UIs of SAPUI5 applications. For more information, see [SAPUI5 Flexibility: Adapting UIs Made Easy](https://sapui5.hana.ondemand.com/sdk/#/topic/a8e55aa2f8bc4127923b20685a6d1621.html).
+
+But there are some scenarios where you do not want to allow this, that a specific property or entity should **only** adher to the metadata or annotations. It is possible to do this, by using the annotation `@UI.adaptationHidden: true`. 
+
+### Only Applicable for Deployed Apps
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/adaptation_hidden.jpg" title="Property not Editable for UI Adaptation" />
+
+As a result, the property `Description` cannot
+- be removed or added in, in the object page
+- have its label/description be edited
+- have its position on the object page be changed via drag-and-drop
+
+### Visible Also in App Preview
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/adaptation_hidden_filter.jpg" title="Adaptation Hidden for Filter" width="50%" height="50%"/>
+
+In addition to the above, the property `Description` cannot
+- be added in as a list report filter
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+annotate entity /DMO/FSA_C_RootTP with
+{
+  @UI.adaptationHidden: true
+  Description;
+}
+```
+
+More Information: [SAP Fiori Launchpad - Making UI Adaptations](https://help.sap.com/docs/UI_ADD-ON_FOR_SAP_NETWEAVER_20/17ae0e97e0fc424a9c368f350c0ba6bd/54270a390b194c3e97be2424592c3352.html)
 
 ---
 
-# [List Report](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-cds-annotations-for-metadata-driven-uis#user-interface)
+## CDS Simple Type
 
-## List Report - Header Area
+*Search term:* `#SimpleType`
 
-### Define Filters
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
 
-#### Default Values
+> Simple types allow the definition of user-defined scalar types together with (arbitrary) domain-specific metadata via CDS annotations.
+
+Simpler put, you can create user-defined data types in ABAP CDS, which work similarly to Data Elements in DDIC. The advantages of CDS simple types are:
+- you can type them to build-in data types like `abap.int4`, DDIC data elements, or even other CDS simple types
+- you can use a fixed list of CDS annotations to enrich the metadata of these data types, including but not limited to: `EndUserText`, `Semantics`, and others
+
+> [!TIP]
+> To get the full list of allowed annotations in simple type, simply use Code Completion in ADT with Ctrl + Space after typing `@`
+
+These data types can be used in CDS views by view parameters directly, or by properties via casting, and also directly by parameters in abstract entities. You can also use them in your ABAP code, especially when you are developing the behaviour implementation of RAP business objects.
+
+> [!WARNING]
+> Do not use CDS Simple Type with enumeration as it is **not** supported in RAP. 
+> CDS Simple Type is **not** supported in classic DDIC like tables and structures
+
+### Creating Simple Type
+
+> [!NOTE] 
+> Source: Type **/DMO/FSA_BT_Integer**
+
+```
+@EndUserText.label: 'Integer Value(from Simple Type)'
+@EndUserText.quickinfo: 'Integer Value'
+@EndUserText.heading: 'Integer'
+
+// Search Term #SimpleType
+
+define type /DMO/FSA_BT_Integer: abap.int4
+```
+
+The simple type `/DMO/FSA_BT_Integer` is typed to a build-in data type and enriched with `@EndUserText` annotations.
+
+> [!NOTE] 
+> Source: Type **/DMO/FSA_BT_ProgressInteger**
+
+```
+@EndUserText.label: 'Progress Integer Value(from Simple Type)'
+@EndUserText.quickinfo: 'Progress Integer Value'
+@EndUserText.heading: 'Progress Integer'
+
+// Search Term #SimpleType
+
+define type /DMO/FSA_BT_ProgressInteger: /DMO/FSA_BT_Integer
+```
+
+> [!NOTE] 
+> Source: Type **/DMO/FSA_BT_RadialInteger**
+
+```
+@EndUserText.label: 'Radial Integer Value(from Simple Type)'
+@EndUserText.quickinfo: 'Radial Integer Value'
+@EndUserText.heading: 'Radial Integer'
+
+// Search Term #SimpleType
+
+define type /DMO/FSA_BT_RadialInteger: /DMO/FSA_BT_Integer
+```
+
+The simple types `/DMO/FSA_BT_ProgressInteger` and `/DMO/FSA_BT_RadialInteger` are typed to another simple type, otherwise known as stacking. The types will also inherit the annotations of the base type, or they can be overwritten, as is the case here.
+
+### Using Simple Type
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/simple_type_label.jpg" title="CDS Simple Types Label in UI" />
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
+
+```
+define view entity /DMO/FSA_I_Root...
+{
+  ...
+  cast ( integer_value as /DMO/FSA_BT_Integer preserving type ) as IntegerValue, // Search Term #SimpleType
+}
+```
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
+
+```
+define root view entity /DMO/FSA_R_RootTP...
+{
+  ...
+  cast ( IntegerValue as /DMO/FSA_BT_RadialInteger preserving type )   as RadialIntegerValue, // Search Term #SimpleType
+  cast ( IntegerValue as /DMO/FSA_BT_ProgressInteger preserving type ) as ProgressIntegerValue, // Search Term #SimpleType
+}
+```
+
+> [!NOTE] 
+> Source: Abstract Entity **/DMO/FSA_D_ChangeProgressP**
+
+```
+define abstract entity /DMO/FSA_D_ChangeProgressP
+{
+  progress : /DMO/FSA_BT_ProgressInteger; // Search Term #SimpleType
+}
+```
+
+All types are now used in CDS views and abstract entity and will inherit the text annotations from the simple type definition, which will be shown in UI.
+
+More Information: 
+- [ABAP Data Models - Simple Types](https://help.sap.com/docs/abap-cloud/abap-data-models/simple-types)
+- [ABAP CDS Releases CDS-Native Data Types: CDS Simple Types](https://community.sap.com/t5/application-development-blog-posts/abap-cds-releases-cds-native-data-types-cds-simple-types/ba-p/13554393)
+- [ABAP Cloud: CDS Simple Types](https://www.youtube.com/watch?v=sv-X4ARUVIE)
+
+---
+
+# List Report - Header Area
+
+## Define Filters
+
+### Default Values
 
 *Search term:* `#FilterDefault`
 
 With the annotation `@Consumption.filter.defaultValue` default values can be defined. This Annotation does not allow complex values and when switching variants, the annotation is no longer considered. For complex values the `@UI.selectionVariant` annotation is a better solution. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @Consumption.filter.defaultValue: '3' // Search term #FilterDefault
@@ -1189,17 +1449,16 @@ CriticalityCode;
 
 More information: [ABAP RESTful Application Programming Model - Consumption Annotations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/consumption-annotations)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Hide Filters
+### Hide Filters
 
 *Search term:* `#HideFilter`
 
 To reduce the amount of available filters in a List Report, properties can be annotated with `@Consumption.filter.hidden: true` to hide them. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChartTP**
 
 ```
 //Search Term: #HideFilter
@@ -1216,11 +1475,9 @@ AreachartDevUpperboundValue;
 AreachartDevLowerboundValue;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Filter Facets
+### Filter Facets
 
 *Search term:* `#FilterGrouping`
 
@@ -1228,7 +1485,8 @@ AreachartDevLowerboundValue;
 
 Another nice feature is filter facet, which allows one to structure the available properties of the entity into groups, so that filter adaptation is easier.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -1261,11 +1519,9 @@ TargetValue;
 Dimensions;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Selection Fields
+### Selection Fields
 
 *Search term:* `#VisibleFilters`
 
@@ -1273,7 +1529,8 @@ Dimensions;
 
 `@UI.selectionField` is the annotation which allows one to specify an array of fields, which should by default be shown in the List Report filter bar as a filter, so that the user does not need to adapt the filters. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.selectionField: [{ position: 10 }] // Search term #VisibleFilters
@@ -1291,17 +1548,43 @@ CriticalityCode;
 
 More information: [ABAP RESTful Application Programming Model - Adding Selection Fields](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/adding-selection-fields)
 
+---
+
+# List Report - Content Area
+
+## Configuring Tables
+
+To see columns in your table, you would first have to define them with the annotation `@UI.lineItem` at the property, either in the CDS view or in a metadata extension. The most basic setting you can use would be:
+- the order of the column in the table and 
+- changing the column label, if you do not want to use the label from underlying views.
+
+In the example below, `StringProperty` would be the second column in the table (the numbering used here is 10, 20, etc. You could also start with 1, 2, etc. ), defined using `position`. `label` would be the column label/heading.
+
+`importance` denotes the importance of the property. With `#HIGH`, this means that the property will always be shown even if the table is rendered on a small display.
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+@UI.lineItem: [
+  {
+    position: 20,
+    importance: #HIGH,
+    label: 'Field with Sem. Key(#SemanticKey)'
+  }
+]
+StringProperty;
+```
+
+More information: [ABAP RESTful Application Programming Model - Tables](https://help.sap.com/docs/abap-cloud/abap-rap/tables)
+
 :arrow_up_small: [Back to Content](#content)
 
 ---
 
-## List Report - Content Area
+### Actions - List
 
-### Configuring Tables
-
-#### Actions - List
-
-##### Actions in Toolbar
+#### Actions in Toolbar
 
 *Search term:* `#ActionInLineItem`
 
@@ -1309,7 +1592,8 @@ More information: [ABAP RESTful Application Programming Model - Adding Selection
 
 With this `@UI.lineItem` annotation, the action is displayed above the table on the right, with other possible actions.  
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #ActionInLineItem
@@ -1324,7 +1608,8 @@ With this `@UI.lineItem` annotation, the action is displayed above the table on 
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
@@ -1334,15 +1619,14 @@ A regular action requires a line item to be selected before the button is activa
 
 More information: [ABAP RESTful Application Programming Model - Actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/actions)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-##### Inline Actions in Line Item
+#### Inline Actions in Line Item
 
 *Search term:* `#InlineActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_line_item.jpg" title="Inline Action - Line Item" />
 
@@ -1350,7 +1634,8 @@ Inline actions are used to trigger actions directly for a single line item. When
 
 The keyword to use for this is `inline: true` in `@UI.lineItem`, `@UI.fieldGroup`, etc in conjunction with an action.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #InlineActionInLineItem
@@ -1368,21 +1653,21 @@ The keyword to use for this is `inline: true` in `@UI.lineItem`, `@UI.fieldGroup
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-##### Copy Action in Line Item
+#### Copy Action in Line Item
 
 *Search term:* `#CopyActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/copy_action_line_item.jpg" title="Copy Action - Line Item" />
 
@@ -1393,7 +1678,8 @@ The cardinality of a factory action is always [1], that means, only one instance
 When used in conjunction with `inline: true` to render the Copy button at individual line items, a label must be provided by you.
 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #CopyActionInLineItem
@@ -1407,17 +1693,16 @@ When used in conjunction with `inline: true` to render the Copy button at indivi
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 factory action copyInstance [1];
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-##### Navigation Button
+#### Navigation Button
 
 *Search term:* `#Navigation-IBN`
 
@@ -1425,7 +1710,8 @@ An action navigating to a published app of an associated entity can be added, th
 
 Here "FeatureShowcaseNavigation" is the semantic object to be referenced.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Tern #Navigation-IBN
@@ -1443,15 +1729,14 @@ NavigationID;
 
 More information: [ABAP RESTful Application Programming Model - Based on Intent](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/based-on-intent)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-##### Datafield WithAction in Line Item
+#### Datafield WithAction in Line Item
 
 *Search term:* `#WithActionInLineItem`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_lineitem.jpg" title="Datafield WithAction in Line Item" />
 
@@ -1459,7 +1744,8 @@ An action that is tied to a data value, which would be rendered as a hyperlink. 
 
 The keyword to use for this is `type: #WITH_ACTION`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI: {
@@ -1477,23 +1763,23 @@ The keyword to use for this is `type: #WITH_ACTION`.
 FieldWithCriticality;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Presentation Variant - List Report
+### Presentation Variant - List Report
 
 *Search term:* `#PresentationVariant`
 
 A presentation variant defines how the result of a queried collection of entities is shaped and how this result is displayed, for example as a list report or a chart (`@UI.presentationVariant.visualizations`), the sorting order (`@UI.presentationVariant.sortOrder`), or the number of items (`@UI.presentationVariant.maxItems`) to display per segment.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #PresentationVariant
@@ -1513,17 +1799,16 @@ A presentation variant defines how the result of a queried collection of entitie
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Selection Variant - List Report
+### Selection Variant - List Report
 
 *Search term:* `#SelectionVariant`
 
 With a selection variant, you can define how the properties of an entity set should be filtered. The attribute `text` of the annotation is the title of the view and the attribute `filter` contains all filter parameters.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #SelectionVariant
@@ -1536,17 +1821,16 @@ With a selection variant, you can define how the properties of an entity set sho
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Selection Presentation Variant - List Report
+### Selection Presentation Variant - List Report
 
 *Search term:* `#SelectionPresentationVariant`
 
 A SelectionPresentationVariant bundles a Selection Variant and a Presentation Variant.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.presentationVariant: [
@@ -1582,11 +1866,9 @@ A SelectionPresentationVariant bundles a Selection Variant and a Presentation Va
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Defining the Default Sort Order
+### Defining the Default Sort Order
 
 *Search term:* `#DefaultSort`
 
@@ -1594,7 +1876,8 @@ Use the `@UI.presentationVariant` annotation to define a default sort order. The
 
 Without a sort order defined with `direction`, the values are ascending. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.presentationVariant: [
@@ -1610,28 +1893,25 @@ Without a sort order defined with `direction`, the values are ascending.
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Highlighting Line Items Based on Criticality
+### Highlighting Line Items Based on Criticality
 
 *Search term:* `#LineItemHighlight`
 
 Line items can be highlighted based on criticality. The `@UI.lineItem` annotation should be annotated at ***Entity level***.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #LineItemHighlight
 @UI.lineItem: [{criticality: 'CriticalityCode'}] // Annotation, so that the line item row has a criticality
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding a Rating Indicator to a Table
+### Adding a Rating Indicator to a Table
 
 *Search term:* `#DataPointRatingTable`
 
@@ -1641,7 +1921,8 @@ To add a rating indicator (stars) to the table, you first need to define a datap
 
 To show it in the table, `@UI.lineItem` annotation is needed.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI: { 
@@ -1667,11 +1948,9 @@ StarsValue;
 
 Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding a Progress Indicator to a Table
+### Adding a Progress Indicator to a Table
 
 *Search term:* `#DataPointProgressTable`
 
@@ -1681,7 +1960,8 @@ To add a progress indicator to the table, you first need to define a datapoint w
 
 To show it in the table, `@UI.lineItem` annotation is needed.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #DataPointProgress, #DataPointProgressTable
@@ -1708,13 +1988,11 @@ ProgressIntegerValue;
 
 Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Progress](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding a Smart Micro Chart to a Table
+### Adding a Smart Micro Chart to a Table
 
-##### Bullet Micro Chart - Table
+#### Bullet Micro Chart - Table
 
 *Search term:* `#BulletMicroChartTable`
 
@@ -1724,7 +2002,8 @@ To add a bullet micro chart to a table you have to first define a data point at 
 
 To show the chart, the property must then be annotated with `@UI.lineItem`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 /// Search Term: #BulletMicroChart, #BulletMicroChartTable
@@ -1770,11 +2049,9 @@ The data point needs to be referenced in a `@UI.chart` annotation in the measure
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-##### Radial Micro Chart - Table
+#### Radial Micro Chart - Table
 
 *Search term:* `#RadialMicroChartTable`
 
@@ -1784,7 +2061,8 @@ To add a radial micro chart to a table you have to first define a data point at 
 
 To show the chart, the property must then be annotated with `@UI.lineItem`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #RadialMicroChart, #RadialMicroChartTable
@@ -1829,11 +2107,9 @@ The data point needs to be referenced in a `@UI.chart` annotation in the measure
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding a Contact Quick View to a Table
+### Adding a Contact Quick View to a Table
 
 *Search term:* `#ContactInHeader, #ContactInLineItem, #Contact`
 
@@ -1841,7 +2117,8 @@ The data point needs to be referenced in a `@UI.chart` annotation in the measure
 
 To have a data field which shows a contact with a contact quick view, the contact quick view needs to be implemented first. An example would be:
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Contact**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Contact**
 
 ```
 // Search Term #Contact
@@ -1875,7 +2152,8 @@ define view entity /DMO/FSA_I_Contact
 
 To show the contact card in the table you need to annotate the contact property with `@UI.lineItem` or if in a facet, with `@UI.fieldGroup`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -1912,21 +2190,20 @@ ContactID;
 
 More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/contact-data)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding a Quick View to a Table
+### Adding a Quick View to a Table
 
 *Search term:* `#QuickViewTable`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/quickview_table.jpg" title="QuickView - Table" width="70%" height="70%" />
 
 A quick view is a pop up that shows more information, when you click on an entry in a column or an object page. Typically, it is used in combination with one-to-one or zero-to-one associations. By clicking on the link, more information about the associated entity can be displayed. 
 
-To set up an entity as QuickView, follow the steps here: [Setting up QuickView](#setting-up-quickview)
+To set up an entity as QuickView, follow the steps here: [Setting up QuickView](/01_general_features.md#setting-up-quickview)
 
 To show the QuickView in a table, just use annotation `@UI.lineItem` to add the property, with has referential constraint defined, into the table.
 
@@ -1942,11 +2219,9 @@ To show the QuickView in a table, just use annotation `@UI.lineItem` to add the 
 NavigationID;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding Multiple Fields to one Column in a Table
+### Adding Multiple Fields to one Column in a Table
 
 *Search term:* `#MultiFieldsCol`
 
@@ -1954,7 +2229,8 @@ NavigationID;
 
 Multiple fields can be shown in one column, if a field group is added to line item (with annotations `@UI.lineItem` and `@UI.fieldGroup`). First you must define the field group and secondly the line item.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.fieldGroup: [{ qualifier: 'AdminData' }] // Search Term #MultiFieldsCol
@@ -1982,11 +2258,9 @@ LocalLastChangedAt;
 CreatedBy;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding Images to a Table
+### Adding Images to a Table
 
 *Search term:* `#Image`
 
@@ -1994,7 +2268,8 @@ CreatedBy;
 
 Images are typically the first column in a table and help to visually guide the user. An image can be added to a table by just adding a normal property to the line items.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #Image
@@ -2012,18 +2287,17 @@ ImageUrl;
 
 The property which contains the image url has to, additionally, be annotated with `@Semantics.imageURL: true`.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Root**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
 
 ```
 @Semantics.imageUrl: true
 image_url                 as ImageUrl,
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding Currency or UoM Fields to a Table
+### Adding Currency or UoM Fields to a Table
 
 *Search term:* `#Units`
 
@@ -2031,7 +2305,8 @@ image_url                 as ImageUrl,
 
 The special thing about quantity or price properties, is that they have an additional property of unit/currency. The property containing the quantity/price should be linked with the property for unit/currency. For units of measure the annotation is `@Semantic.quantity.unitOfMeasure` and for currency, it is `@Semantic.amount.currencyCode`.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Root**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
 
 ```
 // Search Term #Units
@@ -2045,11 +2320,9 @@ field_with_price          as FieldWithPrice,
 
 More Information: [ABAP RESTful Application Programming Model - Interaction with Other Annotations](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/interaction-with-other-annotations)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding Large Object/Stream Property to a Table
+### Adding Large Object/Stream Property to a Table
 
 *Search term:* `#Stream, #StreamTable`
 
@@ -2057,7 +2330,8 @@ More Information: [ABAP RESTful Application Programming Model - Interaction with
 
 You can enable your RAP application for maintaining large objects (LOBs). By doing so, you provide end users the option to incorporate external binary files or text files when editing entity instances. First the appropriate fields should be added into the database table and the CDS view, and also the annotations `@Semantics.largeObject` and `@Semantics.mimeType`. To show it in a table, you will need annotation `@UI.lineItem`. Lastly, you should also update the mapping and the draft table in your behaviour definition.
 
-> :information_source: Source: Database Table **/DMO/FSA_ChildA**
+> [!NOTE] 
+> Source: Database Table **/DMO/FSA_ChildA**
 
 ```
 stream_filename    : abap.char(128);
@@ -2065,7 +2339,8 @@ stream_mimetype    : abap.char(128);
 stream_file        : abap.rawstring(0);
 ```
 
-> :information_source: Source: CDS View **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
 
 ```
 StreamFilename, // Search Term #Stream
@@ -2086,7 +2361,8 @@ StreamFile,
 StreamMimeType,
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term #Stream
@@ -2101,7 +2377,8 @@ StreamFile;
 StreamFilename;
 ```
 
-> :information_source: Source: BDEF **/DMO/FSA_R_ROOTTP**
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
 
 ```
 define behavior for /DMO/FSA_R_ChildTP alias Child {
@@ -2116,11 +2393,206 @@ mapping for /dmo/fsa_child_a {
 
 More Information: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/working-with-large-objects)
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+#### Static Field Control for Large Object/Stream Property
+
+*Search term:* `#StreamStaticFeatureCtrl`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/lr_stream_static_fc.jpg" title="Streams - Static Feature Control" />
+
+It is possible to enable static field control for your large object property/attachment. This is done by adding the control in the behaviour definition.
+
+In our example, we have set the stream property to readonly.
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamStaticFeatureCtrl
+@Semantics.largeObject: {
+  acceptableMimeTypes: [ 'image/*', 'application/*' ],
+  cacheControl.maxAge: #MEDIUM,
+  contentDispositionPreference: #ATTACHMENT , // #ATTACHMENT - download as file
+                                              // #INLINE - open in new window
+  fileName: 'StreamFilename',
+  mimeType: 'StreamMimeType'
+}
+StreamFileReadonly,
+
+StreamFilename, 
+
+@Semantics.mimeType: true
+StreamMimeType,
+```
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamStaticFeatureCtrl
+@UI: {
+  lineItem: [
+    { 
+      position: 70, 
+      label: 'Attachment (#StreamStaticFeatureCtrl)' 
+    }
+  ]
+}
+StreamFileReadonly;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamMimeType;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamFilename;
+```
+
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
+
+```
+define behavior for /DMO/FSA_R_ChildTP alias Child .. {
+  field ( readonly ) StreamFileReadonly; // Search Term #StreamStaticFeatureCtrl
+}
+```
+
+More Information: [ABAP RESTful Application Programming Model - Static Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#static-feature-control)
 
 ---
 
-#### Adding Navigation with URL to a Table
+#### Dynamic Field Control for Large Object/Stream Property
+
+*Search term:* `#StreamDynamicFeatureCtrl`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/lr_stream_dynamic_fc.jpg" title="Streams - Dynamic Feature Control" />
+
+It is possible to enable dynamic field control for your large object property/attachment. This is done by adding the control in the behaviour definition.
+
+In our example, we set the stream property to readonly, when the boolean property `StreamIsReadOnly` is set to `true`. This can only be done when creating a new child instance, as the property `StreamIsReadOnly` itself has field control `readonly : update, mandatory : create`.
+
+> [!NOTE] 
+> Source: Database Table **/DMO/FSA_ChildA**
+
+```
+stream_filename    : abap.char(128);
+stream_mimetype    : abap.char(128);
+stream_file        : abap.rawstring(0);
+stream_is_readonly : abap_boolean;
+```
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
+
+```
+StreamIsReadOnly, // Search Term #StreamDynamicFeatureCtrl
+StreamFilename, // Search Term #Stream
+
+// Search Term #Stream
+@Semantics.largeObject: {
+  acceptableMimeTypes: [ 'image/*', 'application/*' ],
+  cacheControl.maxAge: #MEDIUM,
+  contentDispositionPreference: #INLINE, // #ATTACHMENT - download as file
+                                             // #INLINE - open in new window
+  fileName: 'StreamFilename',
+  mimeType: 'StreamMimeType'
+}
+StreamFile,
+
+// Search Term #Stream
+@Semantics.mimeType: true
+StreamMimeType,
+```
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamDynamicFeatureCtrl
+@UI: {
+  lineItem: [
+    { 
+      position: 50, 
+      label: 'Stream readonly? (#StreamDynFeatureCtrl)' 
+    }
+  ]
+}
+@EndUserText: { 
+  label: 'Stream readonly? Caution - cannot be changed after create',
+  quickInfo: 'Stream readonly?'
+}
+StreamIsReadOnly;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamMimeType;
+
+@UI: {
+  // Search Term #StreamTable
+  lineItem: [
+    { 
+      position: 60, 
+      label: 'Attachment (#StreamTable)' 
+    }
+  ]
+}
+StreamFile;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamFilename;
+```
+
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
+
+```
+define behavior for /DMO/FSA_R_ChildTP alias Child ... {
+  field ( readonly : update, mandatory : create ) StreamIsReadOnly;
+  ...
+  mapping for /dmo/fsa_child_a {
+    StreamFile = stream_file;
+    StreamFilename = stream_filename;
+    StreamMimeType = stream_mimetype;
+  }
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
+
+```
+CLASS lhc_child IMPLEMENTATION.
+  METHOD get_instance_features.
+    READ ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+      ENTITY Child
+        FIELDS ( StreamIsReadOnly )
+        WITH CORRESPONDING #(  keys  )
+      RESULT DATA(children).
+
+    result = VALUE #( FOR child IN children
+                        ( %tky              = child-%tky
+                          %field-StreamFile = COND #( WHEN child-StreamIsReadOnly  = abap_true
+                                                        THEN if_abap_behv=>fc-f-read_only
+                                                        ELSE if_abap_behv=>fc-f-unrestricted  )
+                         ) ).
+  ENDMETHOD.
+ENDCLASS.
+```
+
+More Information: [ABAP RESTful Application Programming Model - Dynamic Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#dynamic-feature-control)
+
+---
+
+### Adding Navigation with URL to a Table
 
 *Search term:* `#Navigation-URL`
 
@@ -2128,7 +2600,8 @@ More Information: [ABAP RESTful Application Programming Model - Working with Lar
 
 You can set the text of a property as a link to an external website using the annotation `@UI.lineItem.type: #WITH_URL`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #Navigation-URL
@@ -2146,17 +2619,13 @@ FieldWithUrlText;
 
 More Information: [ABAP RESTful Application Programming Model - With URL](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/with-url)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-# [Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-cds-annotations-for-metadata-driven-uis#user-interface)
+# Object Page - General Features
 
-## Object Page - General Features
+## Annotations for Data Fields
 
-### Annotations for Data Fields
-
-#### Communication Properties
+### Communication Properties
 
 *Search term:* `#CommunicationFields`
 
@@ -2164,7 +2633,8 @@ More Information: [ABAP RESTful Application Programming Model - With URL](https:
 
 To display emails and phone numbers as a link, they are annotated with `@Semantics.email.address: true` or `@Semantics.telephone.type`
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Root**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
 
 ```
 // Search Term #CommunicationFields
@@ -2176,7 +2646,8 @@ email                     as Email,
 telephone                 as Telephone,
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #Communication
@@ -2198,11 +2669,9 @@ Telephone;
 
 More Information: [ABAP RESTful Application Programming Model - Contact Data](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/contact-data)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Time and Date
+### Time and Date
 
 *Search term:* `#TimeAndDate`
 
@@ -2212,7 +2681,8 @@ SAP Fiori Elements provides out of the box support for displaying and editing da
 
 The following annotations are used in the app, in order to group the time and date fields and show them in a facet.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #TimeAndDate
@@ -2235,11 +2705,9 @@ Time;
 Timestamp;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Multi line Text
+### Multi line Text
 
 *Search term:* `#MultiLineText`
 
@@ -2247,7 +2715,8 @@ Timestamp;
 
 With the annotation `@UI.multiLineText` longer strings are displayed in multiple lines.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 @UI.multiLineText: true // Search Term #MultiLineText
@@ -2259,11 +2728,9 @@ DescriptionCustomGrowing;
 
 More Information: [ABAP RESTful Application Programming Model - Multi-Line Text](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/multi-line-text)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Collective Value Help
+### Collective Value Help
 
 *Search term:* `#CollectiveValueHelp`
 
@@ -2273,7 +2740,8 @@ The collective value help shall be annotated with `@ObjectModel.collectiveValueH
 
 Only the following keywords can be used for a collective value help: `entity.name`, `entity.element`, `additionalBinding.localElement`, `additionalBinding.element` and `qualifier`.
 
-> :information_source: Source: CDS Abstract Entity **/DMO/FSA_D_CountryCVH**
+> [!NOTE] 
+> Source: CDS Abstract Entity **/DMO/FSA_D_CountryCVH**
 
 ```
 @EndUserText.label: 'Country Collective Value Help'
@@ -2314,7 +2782,8 @@ define abstract entity /DMO/FSA_D_CountryCVH
 
 The consumer view of the collective value help has to define the same fields, that are used in the collective value help definition (respectively bind all corresponding local fields via @Consumption.valueHelpDefinition.additionalBinding... to the collective value help fields).
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #CollectiveValueHelp
@@ -2326,19 +2795,19 @@ Country,
 Region,
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Side Effects
+## Side Effects
 
 *Search term:* `#SideEffects, #SideEffectsSection`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 Side Effects annotations specify to the UI, which targets to be refreshed in order to show updated values that arises from field changes, actions, or determine actions. Side effects are defined in the behaviour definition. There are a variety of ways to annotate side effects by combining the triggers and the affected components, and a few examples are shown in the app:
 
-:warning: If you use projection, remember to add the following to your projection behaviour definition.
+> [!WARNING]  
+> If you use projection, remember to add the following to your projection behaviour definition.
 
 ```
 projection...
@@ -2348,7 +2817,7 @@ define behavior for ProjectionView {
 }
 ```
 
-#### Field affects field
+### Field affects field
 
 *Fields from same level entity*
 
@@ -2356,7 +2825,8 @@ define behavior for ProjectionView {
 
 When the user changes the value of `IntegerValue`, the determination `setIntegerValue` is called and modifies the values of `ProgressIntegerValue` and `RadialIntegerValue`. In order for these 2 fields to show the updated values without a refresh, side effects is required to request UI to reload these 2 fields.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2378,7 +2848,8 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 
 It is also possible to define as target, a field from an assoicated entity. When the field `ChildPieces` in Child entity is modified, this will trigger the determination `calculateTotalPieces` to total up the pieces of all child instances. Side effects will trigger the refresh of field `TotalPieces` from the Root entity to show the calculated total every time user enters a value at the child instance.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_ChildTP alias Child
@@ -2397,13 +2868,14 @@ authorization dependent by _Root
 
 ---
 
-#### Field affects entity
+### Field affects entity
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-field-a-entity.gif" title="Side Effects - Field affects Entity"/>
 
 When `NavigationID` is changed, the associated entity `_Navigation` will reload and all fields of the association will change.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2417,13 +2889,14 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 
 ---
 
-#### Action affects field
+### Action affects field
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-action-a-field.gif" title="Side Effects - Action affects Field" />
 
 When `resetTimesChildCreated` is executed, the field `TimesChildCreated` will be set to 0.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2439,13 +2912,14 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 
 ---
 
-#### Action affects permission
+### Action affects permission
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-action-a-permission.gif" title="Side Effects - Action affects Permission" />
 
 When `resetTimesChildCreated` is executed, instance feature control will disable the action button `resetTimesChildCreated`.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2459,15 +2933,61 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 }
 ```
 
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+CLASS lhc_Root DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  METHOD resetTimesChildCreated.
+    MODIFY ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+      ENTITY Root
+      UPDATE
+          FIELDS ( TimesChildCreated )
+          WITH VALUE #( FOR key IN keys
+                          ( %tky                        = key-%tky
+                            TimesChildCreated           = 0
+                            %control-TimesChildCreated  = if_abap_behv=>mk-on ) )
+        FAILED failed
+        REPORTED reported.
+
+    LOOP AT keys ASSIGNING FIELD-SYMBOL(<key>).
+
+      APPEND VALUE #( %tky        = <key>-%tky
+                      %msg        = new_message( id       = '/DMO/CM_FSA'
+                                                 number   = 003
+                                                 severity = if_abap_behv_message=>severity-success )
+                      %action-resetTimesChildCreated = if_abap_behv=>mk-on ) TO reported-root.
+    ENDLOOP.
+  ENDMETHOD.
+
+  METHOD get_instance_features.
+    READ ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+      ENTITY Root
+        FIELDS ( UpdateHidden TimesChildCreated ) WITH CORRESPONDING #( keys )
+      RESULT DATA(roots)
+      FAILED failed.
+
+    result = VALUE #( FOR root IN roots
+                      ( %tky = root-%tky
+                        %action-resetTimesChildCreated  = COND #( WHEN root-UpdateHidden  = abap_true OR root-TimesChildCreated = 0
+                                                                    THEN if_abap_behv=>fc-o-disabled
+                                                                    ELSE if_abap_behv=>fc-o-enabled  )
+
+                      ) ).
+  ENDMETHOD.
+ENDCLASS.
+```
+
 ---
 
-#### Action affects entity
+### Action affects entity
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-action-a-entity.gif" title="Side Effects - Action affects Entity" />
 
 When `createChildFromRoot` is executed, a new Child instance is created. Since the associated entity `_Child` is a list table, the list will reload to also show the newly created instance.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_C_RootTP**
 
 ```
 define behavior for /DMO/FSA_C_RootTP alias Root
@@ -2480,7 +3000,8 @@ define behavior for /DMO/FSA_C_RootTP alias Root
 }
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 annotate entity /DMO/FSA_C_RootTP with
@@ -2501,13 +3022,14 @@ annotate entity /DMO/FSA_C_RootTP with
 
 ---
 
-#### Determine action executed on field affects messages
+### Determine action executed on field affects messages
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-daction-e-field-a-messages.gif" title="Side Effects - Determine Action executed on Field affects Messages" />
 
 When field `ValidTo` is modified, this will trigger the determine action, which is a validation in this case. Any error messages arising from the validation will pop up immediately via sticky messages.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2524,13 +3046,14 @@ define behavior for /DMO/FSA_R_RootTP alias Root
 
 ---
 
-#### Determine action executed on entity affects messages
+### Determine action executed on entity affects messages
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-daction-e-entity-a-messages.gif" title="Side Effects - Determine Action executed on Entity affects Messages" />
 
 When any fields from entity `_Child` is modified, this will trigger the determine action, which is a validation defined at Child. Any error messages arising from the validation will pop up immediately via sticky messages.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 define behavior for /DMO/FSA_R_RootTP alias Root
@@ -2550,21 +3073,199 @@ define behavior for /DMO/FSA_R_ChildTP alias Child
 }
 ```
 
-More Information: [ABAP RESTful Application Programming Model - Side Effects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/side-effects)
+---
 
-:arrow_up_small: [Back to Content](#content)
+### $self affects permission of association
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-self-a-entity.gif" title="Side Effects - Determine Action executed on Entity affects Messages" />
+
+When any fields from $self is modified, the permission/feature control of the association will be refreshed. In our example, when the boolean property `DisableChildOperation` is checked, the list of child instances will be refreshed and update is disabled.
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+{
+  side effects {
+    $self affects permissions ( update _Child );
+  }
+}
+
+define behavior for /DMO/FSA_R_ChildTP alias Child
+...
+{
+  update (features : instance);
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+CLASS lhc_child DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  METHOD get_instance_features.
+    READ ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+      ENTITY Child BY \_Root
+        FIELDS ( DisableChildOperation )
+        WITH CORRESPONDING #( keys )
+      RESULT DATA(roots)
+      ENTITY Child
+        FIELDS ( BooleanProperty )
+        WITH CORRESPONDING #(  keys  )
+      RESULT DATA(children).
+
+    DATA(lv_boolean) = roots[ 1 ]-DisableChildOperation.
+
+    result = VALUE #( FOR child IN children
+                        ( %tky              = child-%tky
+                          %update           = COND #( WHEN lv_boolean  = abap_true
+                                                        THEN if_abap_behv=>fc-o-disabled
+                                                        ELSE if_abap_behv=>fc-o-enabled  )
+                         ) ).
+  ENDMETHOD.
+ENDCLASS.
+```
 
 ---
 
-## Object Page - Header Area
+### Entity affects field (workaround)
 
-### Title and Subtitle
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/SideEffects/se-entity-a-field-workaround.gif" title="Side Effects - Entity affects Field (Workaround)" />
+
+When an instance of an associated entity is deleted, a field should be updated. While there is no dedicated syntax to cater for this use case, this can be achieved with a workaround by defining a determination that is always called by a determine action, with side effect defined for the determine action.
+
+In our example, updating `ChildPieces` at the associated entity `_Child` will update the field `TotalPieces` of the `Root` entity.
+
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+
+```
+define behavior for /DMO/FSA_R_RootTP alias Root
+...
+determination updateTimesChildCreated on save { create; }
+
+determine action updateTimes { determination ( always ) updateTimesChildCreated; }
+
+{
+  side effects {
+    determine action updateTimes executed on entity _Child affects field TotalPieces;
+  }
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_RootTP**
+
+```
+METHOD updateTimesChildCreated.
+  READ ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+    ENTITY Root BY \_Child
+      FIELDS ( ChildPieces ) WITH CORRESPONDING #( keys )
+    RESULT DATA(children).
+
+  MODIFY ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+    ENTITY Root
+      UPDATE
+        FIELDS ( TotalPieces )
+        WITH VALUE #( FOR key IN keys
+                        ( %tky                 = key-%tky
+                          TotalPieces          = REDUCE i( INIT val TYPE i
+                                                            FOR child IN children
+                                                            NEXT val += child-ChildPieces )
+                          %control-TotalPieces = if_abap_behv=>mk-on ) )
+    FAILED DATA(upd_failed)
+    REPORTED DATA(upd_reported).
+
+  reported = CORRESPONDING #( DEEP upd_reported ).
+ENDMETHOD.
+```
+
+More Information: 
+- [ABAP RESTful Application Programming Model - Side Effects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/side-effects)
+- [ABAP Cloud: RAP Side Effects](https://www.youtube.com/watch?v=yh_pje7ry0U)
+
+---
+
+## Hiding Data Points
+
+*Search term:* `#DatapointHidden`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/datapoint_hidden.jpg" title="Datapoint Hidden" />
+
+If you are showing data points in the sections of your object page, it is possible to hide them using annotation `@UI.datapoint.hidden`, either with a constant `true` or with a reference to a boolean property.
+
+In this example, `Email` and `Telephone` will be hidden when the root instance is not updateable.
+
+> [!CAUTION]
+> There is a limitation with using this annotation at the header section. Refer to [Constraints](../../../fiori-feature-showcase-app/wiki/Identified-Constraints)
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
+
+```
+annotate entity /DMO/FSA_C_RootTP with
+{
+  @UI.facet: [
+    // Search Term #DatapointHidden
+    {
+      purpose: #STANDARD,
+      type: #COLLECTION,
+      label: 'Communication (#DatapointHidden)',
+      id: 'datapointHidden',
+      parentId: 'Nested'
+    },
+    { 
+      parentId: 'datapointHidden',
+      type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Email'
+    },
+    { 
+      parentId: 'datapointHidden',
+      type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Telephone'
+    }
+  ]
+
+  ...
+  UpdateHidden;
+
+  //  Search Term #DatapointHidden
+  @UI.dataPoint: { 
+    title: 'Email (#DatapointHidden)',
+    qualifier: 'Email',
+    hidden: #(UpdateHidden) 
+  }
+  @EndUserText.label: 'Email (#DatapointHidden)'
+  Email;
+
+  //  Search Term #DatapointHidden
+  @UI.dataPoint: { 
+    title: 'Telephone (#DatapointHidden)',
+    qualifier: 'Telephone',
+    hidden: #(UpdateHidden) 
+  }
+  @EndUserText.label: 'Telephone (#DatapointHidden)'
+  Telephone;
+}
+```
+
+---
+
+# Object Page - Header Area
+
+## Title and Subtitle
 
 *Search term:* `#HeaderInfo`
 
 The title and subtitle of an Object Page are defined with the annotation `@UI.headerInfo`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #HeaderInfo
@@ -2591,17 +3292,16 @@ More Information:
 - [ABAP RESTful Application Programming Model - Defining the Table Header of a List Report](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-table-header-of-list-report)
 - [ABAP RESTful Application Programming Model - Defining the Title Section of an Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/defining-title-section-of-object-page)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Header Facets
+## Header Facets
 
 *Search term:* `#HeaderFacet`
 
 The header facet is displayed in the header of an Object Page. The facet is annotated with `UI.facet.purpose: #HEADER`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -2624,17 +3324,16 @@ FieldWithPrice;
 
 More Information: [ABAP RESTful Application Programming Model - Using Facets to change the Object Page Layout](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/using-facets-to-change-object-page-layout)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Header Field Group Facet
+## Header Field Group Facet
 
 *Search term:* `#HeaderFieldGroup`, `#ContactInHeader`, `#OPQuickView`
 
 Field groups can be part of a header.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #HeaderFieldGroup
@@ -2651,8 +3350,8 @@ Field groups can be part of a header.
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/header_fg.jpg" title="Header Field Group - Object Page" />
 
 A quick view contact card can be displayed (#ContactInHeader). A QuickView can be displayed by just adding the property as a data field (#OPQuickView). Both implementations are identical to how they would be added as a line item in a List Report:
-- [Adding a Contact Quick View to a Table](#adding-a-contact-quick-view-to-a-table)
-- [Adding a Quick View to a Table](#adding-a-quick-view-to-a-table)
+- [Adding a Contact Quick View to a Table](/03_list_report_content.md#adding-a-contact-quick-view-to-a-table)
+- [Adding a Quick View to a Table](/03_list_report_content.md#adding-a-quick-view-to-a-table)
 
 ```
 // Search Term #HeaderFieldGroup
@@ -2701,36 +3400,34 @@ FieldWithCriticality;
 NavigationID;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Handling Semantic Key Fields
+## Handling Semantic Key Fields
 
 *Search term:* `#SemanticKey`
 
 Semantic Key fields can be defined, with the annotation `@ObjectModel.semanticKey`, which consists of an array of properties from the entity. The given fields will be displayed in bold, and when possible the editing status will be displayed. 
 
-> :information_source: Source: CDS View **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_R_RootTP**
 
 ```
 // Search Term #SemanticKey
 @ObjectModel.semanticKey: ['StringProperty']
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Plain Text
+## Plain Text
 
 *Search term:* `#PlainText`
 
 Plain text can be displayed, by adding a standard property to a field group and using this field group as a target of a reference facet.
 
-The property in the field group can be optionally annotated with [`@UI.MultiLineText`](#multi-line-text), especially if you have a long text and would like it to be show in the UI as a multi-line text, with an expand/collapse button.
+The property in the field group can be optionally annotated with [`@UI.MultiLineText`](/04_object_page_general.md#multi-line-text), especially if you have a long text and would like it to be show in the UI as a multi-line text, with an expand/collapse button.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #PlainText
@@ -2754,11 +3451,9 @@ Description;
 
 More Information: [ABAP RESTful Application Programming Model - Grouping Fields](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/grouping-fields)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Address Facet
+## Address Facet
 
 *Search term:* `#AddressFacet`
 
@@ -2766,7 +3461,8 @@ More Information: [ABAP RESTful Application Programming Model - Grouping Fields]
 
 The property of an entity annotated with `@Semantics.address.label` can be directly displayed in an address facet, with target qualifier **'pref'** if no specific qualifier is set. The label will be used as is, therefore it needs to be fully formatted. Linebreaks can be achieved with '\n'.
 
-> :information_source: Source: CDS View  **/DMO/FSA_I_Contact**
+> [!NOTE] 
+> Source: CDS View  **/DMO/FSA_I_Contact**
 
 ```
 // Search Term #CONTACT
@@ -2780,7 +3476,8 @@ define view entity /DMO/FSA_I_Contact
 }
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #AddressFacet
@@ -2795,13 +3492,11 @@ define view entity /DMO/FSA_I_Contact
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Data Points
+## Data Points
 
-#### Rating
+### Rating
 
 *Search term:* `#DataPointRating`
 
@@ -2809,7 +3504,8 @@ define view entity /DMO/FSA_I_Contact
 
 To add a rating indicator (stars) to the object page header, you first need to define a datapoint with `@UI.dataPoint`. The property where datapoint is defined sets how many stars are visible. Values between x.25 and x.74 are displayed as a half star. The attribute `targetValue` defines how many stars are possible. **Most importantly, the qualifier needs to match the property name.**
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 @UI: { 
@@ -2839,11 +3535,9 @@ After creating the data point, it has to be added to the `@UI.facet` annotation.
 
 Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Rating](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Progress
+### Progress
 
 *Search term:* `#DataPointProgress`
 
@@ -2851,7 +3545,8 @@ Example: [ABAP RESTful Application Programming Model - Develop Node Extensions -
 
 To add a progress indicator to the object page header, you first need to define a datapoint with `@UI.dataPoint`. The property where datapoint is defined sets the current progress and the attribute `targetValue`, the maximum progress. Additionally, a criticality can be given, if wanted. **Most importantly, the qualifier needs to match the property name.**
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #DataPointProgress, #DataPointProgressTable
@@ -2882,17 +3577,16 @@ After creating the data point, it has to be added to the `@UI.facet` annotation.
 
 Example: [ABAP RESTful Application Programming Model - Develop Node Extensions - Extension Node with Progress](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/develop-node-extensions#extension-node)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Key Value
+### Key Value
 
 *Search term:* `#KeyValue`
 
 A key value is the default data point, when the attribute `visualization` is not specified in `@UI.dataPoint`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -2914,11 +3608,9 @@ A key value is the default data point, when the attribute `visualization` is not
 FieldWithPrice;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Micro Chart Facet
+## Micro Chart Facet
 
 The following micro charts are supported: Area, Bullet, Radial, Column, Line, Harvey, Stacked bar and Comparison. Micro charts can only be displayed in the header. 
 
@@ -2930,7 +3622,7 @@ In the following examples, all used attributes are mandatory.
 
 ---
 
-#### Area Micro Chart
+### Area Micro Chart
 
 *Search term:* `#AreaMicroChart`
 
@@ -2938,7 +3630,8 @@ In the following examples, all used attributes are mandatory.
 
 The area micro chart is a trend chart, which provides information for the actual and target value for a specified dimension. The displayed values at the bottom of the chart are the boundary values of the dimension. The values above the chart are the boundary values of the measure attribute.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 @UI.chart: [
@@ -2979,7 +3672,8 @@ The criticality calculation of the data point is mandatory, as each value is sho
 IntegerValueForAreaChart;
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #AreaMicroChart
@@ -2995,11 +3689,9 @@ IntegerValueForAreaChart;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/BTP/923180ddb98240829d935862025004d6/c7f12219d533404f8fad96aa68fa4ba6.html)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Bullet Micro Chart
+### Bullet Micro Chart
 
 *Search term:* `#BulletMicroChart`
 
@@ -3007,7 +3699,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 The bullet chart features a single measure and compares it to one or more other measures (e.g. value with target comparison). Both `criticality` and `criticalityCalculation` are supported, but if both are given `criticality` overrides `criticalityCalculation`. The bullet chart does not support the criticality value of 5 (new item). The `measuresAttributes`, while it is mandatory, has no effect on the chart as the values come from datapoint.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 Chart
 
@@ -3060,11 +3753,9 @@ IntegerValue;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Radial Micro Chart
+### Radial Micro Chart
 
 *Search term:* `#RadialMicroChart`
 
@@ -3072,7 +3763,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 The radial micro chart displays a single percentage value. The `measureAttributes`, while mandatory, has no effect on the chart as the values come from datapoint.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 Chart
 
@@ -3123,11 +3815,9 @@ RadialIntegerValue;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Line Micro Chart
+### Line Micro Chart
 
 *Search term:* `#LineMicroChart`
 
@@ -3135,7 +3825,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 The line chart displays a series of data points as a line. The bottom values are the border values of the `dimension`. The upper left value is the smallest value of the first `measures` property and the upper right value is the largest value of the last `measures` property. The shown unit of measure is from the first entry.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #LineMicroChart
@@ -3183,7 +3874,8 @@ TargetValue;
 IntegerValueForLineChart;
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #LineMicroChart
@@ -3199,11 +3891,9 @@ IntegerValueForLineChart;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Column Micro Chart
+### Column Micro Chart
 
 *Search term:* `#ColumnMicroChart`
 
@@ -3211,7 +3901,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 A column chart uses vertical bars to compare values of a dimension. The displayed values at the bottom of the chart are the boundary values of the `dimensions`. The values above the chart are the boundary values of the `measureAttributes`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ColumnMicroChart
@@ -3245,7 +3936,8 @@ Data Point. Both `criticality` and `criticalityCalculation` are supported, but i
 IntegerValueForOtherCharts;
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #ColumnMicroChart
@@ -3261,11 +3953,9 @@ IntegerValueForOtherCharts;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Harvey Micro Chart
+### Harvey Micro Chart
 
 *Search term:* `#HarveyMicroChart`
 
@@ -3273,7 +3963,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 A harvey chart plots a single measure value against a maximum value.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 Chart
 
@@ -3324,11 +4015,9 @@ Facet
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Stacked Bar Micro Chart
+### Stacked Bar Micro Chart
 
 *Search term:* `#StackedBarMicroChart`
 
@@ -3336,7 +4025,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 A stacked bar chart uses vertical bars to compare values of a dimension. The displayed values at the bottom of the chart are the boundary values of the `dimensions`. The values above the chart are the boundary values of the `measureAttributes`.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #StackedBarMicroChart
@@ -3368,7 +4058,8 @@ Data Point. Both `criticality` and `criticalityCalculation` are supported, but i
 IntegerValueForOtherCharts;
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #StackedBarMicroChart
@@ -3384,11 +4075,9 @@ IntegerValueForOtherCharts;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Comparison Micro Chart
+### Comparison Micro Chart
 
 *Search term:* `#ComparisionMicroChart`
 
@@ -3396,7 +4085,8 @@ More Information: [ABAP RESTful Application Programming Model: Visualizing Data 
 
 A comparison chart uses three horizontal bars to compare values of a dimension. If more values are defined in `dimensions`, they will only show up in the tooltip. The displayed values on the left represent the dimension value of each data point. The values on the right are the actual values. If a unit of measure is shown, then it is from the first data point to be plotted.
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ComparisonMicroChart
@@ -3430,7 +4120,8 @@ Data Point. For semantic coloring, only the attribute `criticality` is supported
 IntegerValueForOtherCharts;
 ```
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #ComparisonMicroChart
@@ -3446,105 +4137,16 @@ IntegerValueForOtherCharts;
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Large Object/Stream Property
+## Actions - Object Page Header Area
 
-*Search term:* `#Stream`
-
-<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_streams.jpg" title="Large Object/Streams - Object Page" />
-
-You can enable your RAP application for maintaining large objects (LOBs). By doing so, you provide end users the option to incorporate external binary files or text files when editing entity instances. First the appropriate fields should be added into the database table and the CDS view, and also the annotations `@Semantics.largeObject` and `@Semantics.mimeType`.  To show it in a standard or header facet, you will need annotation `@UI.facet`. Lastly, you should also update the mapping and the draft table in your behaviour definition.
-
-> :information_source: Source: Database Table **/DMO/FSA_ChildA**
-
-```
-stream_filename    : abap.char(128);
-stream_mimetype    : abap.char(128);
-stream_file        : abap.rawstring(0);
-```
-
-> :information_source: Source: CDS View **/DMO/FSA_C_ChildTP**
-
-```
-StreamFilename, // Search Term #Stream
-
-// Search Term #Stream
-@Semantics.largeObject: {
-  acceptableMimeTypes: [ 'image/*', 'application/*' ],
-  cacheControl.maxAge: #MEDIUM,
-  contentDispositionPreference: #INLINE, // #ATTACHMENT - download as file
-                                             // #INLINE - open in new window
-  fileName: 'StreamFilename',
-  mimeType: 'StreamMimeType'
-}
-StreamFile,
-
-// Search Term #Stream
-@Semantics.mimeType: true
-StreamMimeType,
-```
-
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
-
-```
-// Search Term #Stream
-@UI.facet: [
-  { 
-    purpose: #STANDARD,
-    type: #COLLECTION,
-    id: 'Collection',
-    label: 'Data'
-  },
-  {
-    purpose: #STANDARD
-    type: #FIELDGROUP_REFERENCE,
-    targetQualifier: 'Stream',
-    label: 'Large Object (#Stream)',
-    parentId: 'Collection'
-  }
-]
-
-// Search Term #Stream
-@UI.hidden: true
-StreamMimeType;
-
-@UI.fieldGroup: [{ position: 10, qualifier: 'Stream', label: 'Attachment (#Stream)' }] // Search Term #Stream
-StreamFile;
-
-// Search Term #Stream
-@UI.hidden: true
-StreamFilename;
-```
-
-> :information_source: Source: BDEF **/DMO/FSA_R_ROOTTP**
-
-```
-define behavior for /DMO/FSA_R_ChildTP alias Child {
-...
-mapping for /dmo/fsa_child_a {
-  ..
-  StreamFile = stream_file;
-  StreamFilename = stream_filename;
-  StreamMimeType = stream_mimetype;
-}
-```
-
-More Information on data modelling for Large Object: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/working-with-large-objects)
-
-:arrow_up_small: [Back to Content](#content)
-
----
-
-### Actions - Object Page Header Area
-
-#### Copy Action in Object Page
+### Copy Action in Object Page
 
 *Search term:* `#OPCopyAction`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_copy_action.jpg" title="Copy Action - Object Page" width="60%" height="60%" />
 
@@ -3554,7 +4156,8 @@ The cardinality of a factory action is always [1], that means, only one instance
 
 When no label is provided, it is automatically set to 'Copy'. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.identification: [
@@ -3567,23 +4170,23 @@ When no label is provided, it is automatically set to 'Copy'.
 ]
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 factory action copyInstance [1];
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Regular Actions
+### Regular Actions
 
 *Search term:* `#OPHeaderAction`
 
 Actions for the Object Page in general are annotated using `@UI.identification`. The criticality only supports the values 0 (normal), 1 (red) and 3 (green). For normal actions the Object Page content is passed and for static actions, no context is passed. 
 
-> :information_source: Source: Metadata Extension  **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension  **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #OPHeaderAction
@@ -3599,7 +4202,8 @@ Actions for the Object Page in general are annotated using `@UI.identification`.
 ID;
 ```
 
-> :information_source: Source: Behaviour Definition  **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition  **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
@@ -3607,15 +4211,14 @@ action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $sel
 
 More Information: [ABAP RESTful Application Programming Model: Action Implementation - UI Consumption of actions](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/action-implementation#ui-consumption-of-actions)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Hide Standard Operations
+### Hide Standard Operations
 
 *Search term:* `#DynamicCRUD`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/update_hidden.jpg" title="Update Hidden" width="80%" height="80%" />
 
@@ -3623,7 +4226,8 @@ More Information: [ABAP RESTful Application Programming Model: Action Implementa
 
 The visibility of the "Edit", "Create" and "Delete" buttons in the Object Page can be dynamically adjusted. For example the delete operation can be dependent on a property of the entity, through the annotation `@UI.deleteHidden`. Fixed values true or false are also possible.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #DynamicCRUD
@@ -3631,15 +4235,14 @@ The visibility of the "Edit", "Create" and "Delete" buttons in the Object Page c
 @UI.deleteHidden: #(DeleteHidden)
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Datafield WithAction in Object Page
+### Datafield WithAction in Object Page
 
 *Search term:* `#WithActionInOP`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/with_action_op.jpg" title="Datafield WithAction in Object Page" width="50%" height="50%" />
 
@@ -3647,7 +4250,8 @@ An action that is tied to a data value, which would be rendered as a hyperlink. 
 
 The keyword to use for this is `type: #WITH_ACTION`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -3682,27 +4286,27 @@ The keyword to use for this is `type: #WITH_ACTION`.
 FieldWithCriticality;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-## Object Page - Content Area
+# Object Page - Content Area
 
-### Object Page - Content Area - General Features
+## Object Page - Content Area - General Features
 
-#### Nested Tabs
+### Nested Tabs
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/nested_tabs.jpg" title="Nested Tabs" width="60%" height="60%" />
 
 Multiple sub tabs can be placed underneath a main tab, called nesting. User can click on an expand button to show a drop down list of sub tabs. All that is needed is to define a Collection facet (main tab) and assign other Collection facets (the sub tabs) to it.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -3732,17 +4336,16 @@ Multiple sub tabs can be placed underneath a main tab, called nesting. User can 
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Displaying Text instead of ID
+### Displaying Text instead of ID
 
 *Search term:* `#DisplayTextAndID`
 
 Instead of showing unreadable long IDs, there is the option to replace the ID with another text property from the entity, for example a name property. The `@ObjectModel.text.element` annotation specifies which value should be displayed instead of the original value. 
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Criticality**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Criticality**
 
 ```
 @ObjectModel.text.element: ['Name']
@@ -3752,7 +4355,8 @@ key code  as Code,
 
 The `@UI.textArrangement` annotation defines how the new text is displayed. The options are `#TextOnly`, `#TextFirst`, `#TextLast`, `#TextSeparate`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #DisplayTextAndID
@@ -3762,17 +4366,16 @@ CriticalityCode;
 
 More Information: [ABAP RESTful Application Programming Model: Providing Text by Text Elements in the Same Entity](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/providing-text-by-text-elements-in-same-entity)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Hiding Features
+### Hiding Features
 
 *Search term:* `#HidingContent`
 
 Any header facet, section or data field can be hidden with the annotation `@UI.xx.hidden`. The annotation supports either fixed boolean values or values from a referenced property, as shown below.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #HidingContent
@@ -3792,11 +4395,9 @@ StringProperty;
 
 More Information: [ABAP RESTful Application Programming Model: Hiding Fields Dynamically on the Object Page](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/hiding-fields-dynamically-on-object-page)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Preview
+### Preview
 
 *Search term:* `#Preview`
 
@@ -3804,7 +4405,8 @@ More Information: [ABAP RESTful Application Programming Model: Hiding Fields Dyn
 
 A reference facet in a collection facet is not shown after loading the app, when the reference facet has the `@UI.facet.isPartOfPreview` annotation and it is set to false. The sub section is then hidden beneath a "Show more" button on the UI.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #Preview
@@ -3828,11 +4430,9 @@ A reference facet in a collection facet is not shown after loading the app, when
 IntegerValue;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Multi Input Field
+### Multi Input Field
 
 *Search term:* `#MultiInputField`
 
@@ -3840,7 +4440,8 @@ It is possible to have a multi input field which displays values from an associa
 
 It is not necessary to use the `@UI.fieldGroup` annotation to display the field, it is just annotated as such in the app to group and display it. It is however necessary, to use the datafield attribute `value` to set the source of the input, in this case the field `StringProperty` via the association `_Child`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -3866,17 +4467,16 @@ It is not necessary to use the `@UI.fieldGroup` annotation to display the field,
 Child;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Presentation Variant - Object Page
+### Presentation Variant - Object Page
 
 *Search term:* `#PresentationVariant-Child`
 
 A presentation variant defines how the result of a queried collection of entities is shaped and how this result is displayed, for example as a list report or a chart (`@UI.presentationVariant.visualizations`), the sorting order (`@UI.presentationVariant.sortOrder`), or the number of items (`@UI.presentationVariant.maxItems`) to display per segment. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term #PresentationVariant-Child
@@ -3897,14 +4497,15 @@ A presentation variant defines how the result of a queried collection of entitie
 
 To use presentation variant for a child entity in the object page, it is necessary to annotate `@UI.facet` with the correct type in the root entity: `#PRESENTATIONVARIANT_REFERENCE` instead of `#LINEITEM_REFERENCE`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #OPTable, #PresentationVariant-Child
 @UI.facet: [
   {
     purpose: #STANDARD,
-    type: #RESENTATIONVARIANT_REFERENCE,
+    type: #PRESENTATIONVARIANT_REFERENCE,
     targetElement: '_Child',
     targetQualifier: 'pVariant',
     label: 'Child Entity (1..n)(#OPTable)',
@@ -3913,17 +4514,16 @@ To use presentation variant for a child entity in the object page, it is necessa
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Selection Variant - Object Page
+### Selection Variant - Object Page
 
 *Search term:* `#SelectionVariant-Child`
 
 With a selection variant, you can define how the fields of an entity set should be filtered. The attribute `text` is the title of the view and `filter` contains all filter parameters.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term #SelectionVariant
@@ -3936,17 +4536,16 @@ With a selection variant, you can define how the fields of an entity set should 
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Selection Presentation Variant - Object Page
+### Selection Presentation Variant - Object Page
 
 *Search term:* `#SelectionPresentationVariant-Child`
 
 A SelectionPresentationVariant bundles a Selection Variant and a Presentation Variant.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term #SelectionPresentationVariant-Child
@@ -3959,11 +4558,9 @@ A SelectionPresentationVariant bundles a Selection Variant and a Presentation Va
 ]
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Connected Fields
+### Connected Fields
 
 *Search term:* `#ConnectedFields`
 
@@ -3971,7 +4568,8 @@ A SelectionPresentationVariant bundles a Selection Variant and a Presentation Va
 
 When two properties are semantically connected, they can be displayed next to each other under one label, to show their data relation. The connected field is defined with the annotation `@UI.connectedFields`. The attribute `template` is a string which defines in which order the properties are displayed and what is displayed between both properties, for example a slash. 
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #ConnectedFields
@@ -4021,21 +4619,311 @@ The connected field can only be displayed in a form using `@UI.fieldGroup` or in
 IntegerValue;
 ```
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+## Large Object/Stream Property
+
+*Search term:* `#Stream`
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_streams.jpg" title="Large Object/Streams - Object Page" />
+
+You can enable your RAP application for maintaining large objects (LOBs). By doing so, you provide end users the option to incorporate external binary files or text files when editing entity instances. First the appropriate fields should be added into the database table and the CDS view, and also the annotations `@Semantics.largeObject` and `@Semantics.mimeType`.  To show it in a standard or header facet, you will need annotation `@UI.facet`. Lastly, you should also update the mapping and the draft table in your behaviour definition.
+
+> [!NOTE] 
+> Source: Database Table **/DMO/FSA_ChildA**
+
+```
+stream_filename    : abap.char(128);
+stream_mimetype    : abap.char(128);
+stream_file        : abap.rawstring(0);
+```
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
+
+```
+StreamFilename, // Search Term #Stream
+
+// Search Term #Stream
+@Semantics.largeObject: {
+  acceptableMimeTypes: [ 'image/*', 'application/*' ],
+  cacheControl.maxAge: #MEDIUM,
+  contentDispositionPreference: #INLINE, // #ATTACHMENT - download as file
+                                             // #INLINE - open in new window
+  fileName: 'StreamFilename',
+  mimeType: 'StreamMimeType'
+}
+StreamFile,
+
+// Search Term #Stream
+@Semantics.mimeType: true
+StreamMimeType,
+```
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #Stream
+@UI.facet: [
+  { 
+    purpose: #STANDARD,
+    type: #COLLECTION,
+    id: 'Collection',
+    label: 'Data'
+  },
+  {
+    purpose: #STANDARD
+    type: #FIELDGROUP_REFERENCE,
+    targetQualifier: 'Stream',
+    label: 'Large Object (#Stream)',
+    parentId: 'Collection'
+  }
+]
+
+// Search Term #Stream
+@UI.hidden: true
+StreamMimeType;
+
+@UI.fieldGroup: [{ position: 10, qualifier: 'Stream', label: 'Attachment (#Stream)' }] // Search Term #Stream
+StreamFile;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamFilename;
+```
+
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
+
+```
+define behavior for /DMO/FSA_R_ChildTP alias Child {
+...
+mapping for /dmo/fsa_child_a {
+  ..
+  StreamFile = stream_file;
+  StreamFilename = stream_filename;
+  StreamMimeType = stream_mimetype;
+}
+```
+
+More Information on data modelling for Large Object: [ABAP RESTful Application Programming Model - Working with Large Objects](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/working-with-large-objects)
 
 ---
 
-#### Determining Actions
+#### Static Field Control for Large Object/Stream Property
+
+*Search term:* `#StreamStaticFeatureCtrl`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_stream_static_fc.jpg" title="Streams - Static Feature Control" />
+
+It is possible to enable static field control for your large object property/attachment. This is done by adding the control in the behaviour definition.
+
+In our example, we have set the stream property to readonly.
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamStaticFeatureCtrl
+@Semantics.largeObject: {
+  acceptableMimeTypes: [ 'image/*', 'application/*' ],
+  cacheControl.maxAge: #MEDIUM,
+  contentDispositionPreference: #ATTACHMENT , // #ATTACHMENT - download as file
+                                              // #INLINE - open in new window
+  fileName: 'StreamFilename',
+  mimeType: 'StreamMimeType'
+}
+StreamFileReadonly,
+
+StreamFilename, 
+
+@Semantics.mimeType: true
+StreamMimeType,
+```
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamStaticFeatureCtrl
+@UI: {
+  fieldGroup: [
+    { 
+      position: 30, 
+      qualifier: 'Stream', 
+      label: 'Attachment (#StreamStaticFeatureCtrl)' 
+    }
+  ]
+}
+StreamFileReadonly;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamMimeType;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamFilename;
+```
+
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
+
+```
+define behavior for /DMO/FSA_R_ChildTP alias Child .. {
+  field ( readonly ) StreamFileReadonly; // Search Term #StreamStaticFeatureCtrl
+}
+```
+
+More Information: [ABAP RESTful Application Programming Model - Static Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#static-feature-control)
+
+---
+
+#### Dynamic Field Control for Large Object/Stream Property
+
+*Search term:* `#StreamDynamicFeatureCtrl`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/op_stream_dynamic_fc.jpg" title="Streams - Dynamic Feature Control" />
+
+It is possible to enable dynamic field control for your large object property/attachment. This is done by adding the control in the behaviour definition.
+
+In our example, we set the stream property to readonly, when the boolean property `StreamIsReadOnly` is set to `true`. This can only be done when creating a new child instance, as the property `StreamIsReadOnly` itself has field control `readonly : update, mandatory : create`.
+
+> [!NOTE] 
+> Source: Database Table **/DMO/FSA_ChildA**
+
+```
+stream_filename    : abap.char(128);
+stream_mimetype    : abap.char(128);
+stream_file        : abap.rawstring(0);
+stream_is_readonly : abap_boolean;
+```
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChildTP**
+
+```
+StreamIsReadOnly, // Search Term #StreamDynamicFeatureCtrl
+StreamFilename, // Search Term #Stream
+
+// Search Term #Stream
+@Semantics.largeObject: {
+  acceptableMimeTypes: [ 'image/*', 'application/*' ],
+  cacheControl.maxAge: #MEDIUM,
+  contentDispositionPreference: #INLINE, // #ATTACHMENT - download as file
+                                             // #INLINE - open in new window
+  fileName: 'StreamFilename',
+  mimeType: 'StreamMimeType'
+}
+StreamFile,
+
+// Search Term #Stream
+@Semantics.mimeType: true
+StreamMimeType,
+```
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+
+```
+// Search Term #StreamDynamicFeatureCtrl
+@UI: {
+  fieldGroup: [
+    { 
+      position: 10, 
+      qualifier: 'Stream', 
+      label: 'Stream readonly? (#StreamDynFeatureCtrl)' 
+    }
+  ]
+}
+@EndUserText: { 
+  label: 'Stream readonly? Caution - cannot be changed after create',
+  quickInfo: 'Stream readonly?'
+}
+StreamIsReadOnly;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamMimeType;
+
+@UI: {
+  // Search Term #Stream
+    fieldGroup: [
+    {
+      position: 10, 
+      qualifier: 'Stream', 
+      label: 'Attachment (#Stream)' 
+    }
+  ] 
+}
+StreamFile;
+
+// Search Term #Stream
+@UI.hidden: true
+StreamFilename;
+```
+
+> [!NOTE] 
+> Source: BDEF **/DMO/FSA_R_ROOTTP**
+
+```
+define behavior for /DMO/FSA_R_ChildTP alias Child ... {
+  field ( readonly : update, mandatory : create ) StreamIsReadOnly;
+  ...
+  mapping for /dmo/fsa_child_a {
+    StreamFile = stream_file;
+    StreamFilename = stream_filename;
+    StreamMimeType = stream_mimetype;
+  }
+}
+```
+
+> [!NOTE] 
+> Source: Behaviour Implementation **/DMO/FSA_BP_R_ROOTTP**
+
+```
+CLASS lhc_child IMPLEMENTATION.
+  METHOD get_instance_features.
+    READ ENTITIES OF /DMO/FSA_R_RootTP IN LOCAL MODE
+      ENTITY Child
+        FIELDS ( StreamIsReadOnly )
+        WITH CORRESPONDING #(  keys  )
+      RESULT DATA(children).
+
+    result = VALUE #( FOR child IN children
+                        ( %tky              = child-%tky
+                          %field-StreamFile = COND #( WHEN child-StreamIsReadOnly  = abap_true
+                                                        THEN if_abap_behv=>fc-f-read_only
+                                                        ELSE if_abap_behv=>fc-f-unrestricted  )
+                         ) ).
+  ENDMETHOD.
+ENDCLASS.
+```
+
+More Information: [ABAP RESTful Application Programming Model - Dynamic Feature Control](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/instance-feature-control#dynamic-feature-control)
+
+---
+
+### Determining Actions
 
 *Search term:* `#OPDetermineAction`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/determining_action.jpg" title="Determining Action - Object Page" />
 
 Determining actions are used to trigger actions directly using the context of the page in the object page, like an action that completes a process step (e.g. approve, reject). The action button will appear at the footer of the object page. This only works with `@UI.identification` and keyword `determining: true`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.identification: [
@@ -4050,19 +4938,229 @@ Determining actions are used to trigger actions directly using the context of th
 ]
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
+---
+
+### RAP Treeview for Hierarchy
+
+*Search term:* `#RAPTreeview, #RAPTreeviewSection`
+
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud).
+
+<img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/treeview.jpg" title="Treeview" />
+
+ABAP CDS allows for the structuring of data in hierarchies. For RAP, it is possible to display this CDS Hierarchy as a readonly treeview in the SAP Fiori UI, either as a list report which has a different implementation (an example can be found in [ABAP RESTful Application Programming Model: Implementing Treeviews](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-hierarchical-view)) or in the object page, which will be described hereafter.
+
+The example implemented here represents a file folder system. Each folder has a parent folder, which is itself a 'normal' folder, and the topmost/root folder does not have a parent. Each folder is named with a combination of colour and number, and the name is used to sort the hiearchy. The root entity will serve as a 'directory' so that each instance has its own hierarchy which can be displayed in the object page.
+
+To implement this you would need the following artifacts:
+
+#### An underlying database table
+
+The `root_id` contains the id of the directory, in this case the root instance. `parent_folder` contains the `folder_id` of the parent.
+
+> [!NOTE] 
+> Source: Database table **/DMO/FSA_FLDR_A**
+
+```
+define table /dmo/fsa_fldr_a {
+
+  key client    : abap.clnt not null;
+  key root_id   : sysuuid_x16 not null;
+  key folder_id : sysuuid_c22 not null;
+  parent_folder : sysuuid_c22;
+  folder_name   : abap.char(1024);
+  folder_size   : abap.dec(10,2);
+
+}
+```
+
+#### A CDS view which represents the database table
+
+It serves as the source for the hierarchy, has a self-association and an association to the root entity, the directory. Annotations depicting how the treeview is shown in UI is also declared here. The most important annotation, `@OData.hierarchy.recursiveHierarchy` is required to specify the hierarchy. 
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Folder**
+
+```
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: '(Hierarchy) Folder'
+
+// Search Term #RAPTreeview
+
+@OData.hierarchy.recursiveHierarchy: [{ entity.name: '/DMO/FSA_I_FolderHN' }]
+
+@UI: { 
+  headerInfo: {
+    typeName: 'Folder in Directory',
+    typeNamePlural: 'Folders in Directory',
+    title.value: 'FolderName'
+  },
+  presentationVariant: [
+    {
+      sortOrder: [{ by: 'FolderName', direction: #ASC }],
+      visualizations: [{type: #AS_LINEITEM}]
+    }
+  ]
+}
+
+define view entity /DMO/FSA_I_Folder
+  as select from /dmo/fsa_fldr_a
+  association         to one /DMO/FSA_I_Root   as _Directory    on  $projection.RootId        = _Directory.ID
+  association of many to one /DMO/FSA_I_Folder as _ParentFolder on  $projection.RootId        = _ParentFolder.RootId
+                                                                and $projection.ParentFolder  = _ParentFolder.FolderId
+{
+      @UI.facet: [{
+        purpose:       #STANDARD,
+        type:          #IDENTIFICATION_REFERENCE,
+        label:         'Folder (#RAPTreeview)',
+        position:      10
+      }]
+    
+      @UI.hidden: true
+  key root_id       as RootId,
+  
+      @UI.hidden: true
+  key folder_id     as FolderId,
+  
+      @UI: {
+        lineItem:       [{ 
+          position: 30, 
+          value: '_ParentFolder.FolderName',
+          label: 'Parent Folder' 
+        }],
+        identification: [{ 
+          position: 30, 
+          value: '_ParentFolder.FolderName',
+          label: 'Parent Folder'  
+        }]
+      }
+      @EndUserText.label : 'Parent Folder'
+      parent_folder as ParentFolder,
+      
+      @UI: {
+        lineItem:       [{ position: 10 }],
+        identification: [{ position: 10 }]
+      }
+      @EndUserText.label : 'Name of Folder'
+      folder_name   as FolderName,
+      
+      @UI: {
+        lineItem:       [{ position: 20 }],
+        identification: [{ position: 20 }]
+      }
+      @EndUserText.label : 'Size of Folder (in GB)'
+      folder_size   as FolderSize,
+      _Directory,
+      _ParentFolder
+}
+```
+
+#### The hierarchy
+
+The source of the hierarchy is `/DMO/FSA_I_Folder`. The parent of a node is defined via association `_ParentFolder`, which is a self-association. The hierarchy is filtered with parameter `P_Directory`, which is the `ID` of the root instance so that the correct hierarchy is shown in the object page of the instance. The topmost node is the one with an initial `ParentFolder` and the hierarchy is sorted by `FolderName`.
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_FolderHN**
+
+```
+define hierarchy /DMO/FSA_I_FolderHN
+  with parameters
+    P_Directory : sysuuid_x16
+    
+  as parent child hierarchy (
+    source /DMO/FSA_I_Folder
+    
+    child to parent association _ParentFolder
+    
+    directory _Directory filter by
+      RootId = $parameters.P_Directory
+    
+    start where ParentFolder is initial
+    
+    siblings order by FolderName
+  )
+{
+    key RootId,
+    key FolderId,
+        ParentFolder
+    
+}
+```
+
+The following artifacts must be modified:
+
+#### CDS View /DMO/FSA_I_Root, /DMO/FSA_R_RootTP and /DMO/FSA_C_RootTP
+
+An association to the hierarchy must be included in the root entity, since the root entity serves as a directory. The association `_Folder` need to be exposed up until the consumption view `/DMO/FSA_C_RootTP`.
+
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Root**
+
+```
+define view entity /DMO/FSA_I_Root
+  ...
+  association of exact one to many /DMO/FSA_I_Folder as _Folder // Search Term #RAPTreeview
+    on $projection.ID = _Folder.RootId
+{
+  ...
+  _Folder,
+  ...
+}
+```
+
+#### Metadata Extension /DMO/FSA_C_RootTP
+
+A facet is added to show the treeview as a list report within the object page.
+
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_FolderTP**
+
+```
+annotate entity /DMO/FSA_C_RootTP with
+{
+  @UI.facet: [
+    // Search Term #RAPTreeviewSection
+    {
+      purpose:       #STANDARD,
+      type:          #LINEITEM_REFERENCE,
+      label:         'File Folder System (#RAPTreeviewSection)',
+      targetElement: '_Folder'
+    }
+  ]
+}
+```
+
+#### Service Definition /DMO/UI_FeatureShowcaseApp
+
+The hierarchy CDS View should be exposed in the service.
+
+> [!NOTE] 
+> Source: Service Definition **/DMO/UI_FeatureShowcaseApp**
+
+```
+define service /DMO/UI_FeatureShowcaseApp {
+  ...
+  expose /DMO/FSA_I_Folder     as Folder;
+}
+```
+
+More Information: 
+- [ABAP Data Models: CDS Hierarchies](https://help.sap.com/docs/abap-cloud/abap-data-models/cds-hierarchies)
+- [ABAP RESTful Application Programming Model: Implementing Treeviews](https://help.sap.com/docs/abap-cloud/abap-rap/implementing-hierarchical-view)
 
 ---
 
-### Forms
+## Forms
 
-#### Actions in Section
+### Actions in Section
 
 *Search term:* `#ActionInSection`
 
@@ -4070,7 +5168,8 @@ action changeCriticality parameter /DMO/FSA_D_ChangeCriticalityP result [1] $sel
 
 Sections can have their own actions, which show up in the upper right corner of the section by default. This is done through annotation `@UI.facet`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -4098,27 +5197,28 @@ Sections can have their own actions, which show up in the upper right corner of 
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Inline Actions in Form
+### Inline Actions in Form
 
 *Search term:* `#InlineActionInForm`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/inline_action_form.jpg" title="Inline Action - Form" width="70%" height="70%" />
 
 Forms can also have their own actions, which show up in the upper right corner of the form by default. This is done through annotation `@UI.facet` and `UI.fieldGroup.inline: true`.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -4146,17 +5246,16 @@ Forms can also have their own actions, which show up in the upper right corner o
 LastChangedAt;
 ```
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_R_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_R_RootTP**
 
 ```
 action changeProgress parameter /DMO/FSA_D_ChangeProgressP result [1] $self;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Form Navigation
+### Form Navigation
 
 *Search term:* `#SectionNavigation, #FormNavigation`
 
@@ -4164,11 +5263,12 @@ External or intent based navigations are added in the App using `@UI.fieldGroup`
 
 An intent is the combination of an action and semantic object. There are 2 ways to achieve this.
 
-##### Consumption.semanticObject
+#### Consumption.semanticObject
 
 Associating the semantic object using `@Consumption.semanticObject` and keyword `semanticObjectAction` in the UI anotation.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -4206,17 +5306,19 @@ Associating the semantic object using `@Consumption.semanticObject` and keyword 
 NavigationID;
 ```
 
-##### UI Annotations for Semantic Object
+#### UI Annotations for Semantic Object
 
 *Search term:* `#UISemanticObject`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 Associating the semantic object using keywords `semanticObject, semanticObjectAction` in the UI anotation. 
 
 Additionally you may set the binding if different values are to be used. You can use either `localElement` for a property in the CDS view, or `localParameter` for a CDS parameter.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 @UI.facet: [
@@ -4254,24 +5356,24 @@ ContactID;
 
 More Information: [ABAP RESTful Application Programming Model: Based on Intent](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/based-on-intent)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Table
+## Table
 
 *Search term:* `#OPTable`
 
 Table sections are most commonly for child entities or other associated entities. The implementation consists of two parts. First the associated or child entity needs the `@UI.lineItem` annotation. This defines which fields are displayed.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_GrandchildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_GrandchildTP**
 
 ```
 @UI.lineItem: [{ position: 10 }] // Search Term #OPTable
 StringProperty;
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 Secondly the `@UI.facet` annotation needs to be added
 
@@ -4291,7 +5393,8 @@ Additionally it is also possible to show a table in a facet using the type `#SEL
 
 First the associated or child entity needs `@UI.presentationVariant`, `@UI.selectionVariant`, `@UI.selectionPresentationvariant` and `@UI.lineItem` annotation. This defines which fields are displayed.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term  #OPTable
@@ -4347,7 +5450,8 @@ annotate entity /DMO/FSA_C_ChildTP
 
 Secondly the `@UI.facet` annotation needs to be added.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #OPTable, #PresentationVariant-Child, #SelectionPresentationVariant-Child, #SelectionVariant-Child
@@ -4364,17 +5468,16 @@ Secondly the `@UI.facet` annotation needs to be added.
 
 More Information: [ABAP RESTful Application Programming Model: Tables](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/tables)
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Adding Titles to Object Page Tables
+### Adding Titles to Object Page Tables
 
 *Search term:* `#OPTableTitle`
 
 The title of an Object Page table is the attribute `typeNamePlural` of the `@UI.headerInfo` annotation.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search Term #HeaderInfo
@@ -4387,23 +5490,23 @@ The title of an Object Page table is the attribute `typeNamePlural` of the `@UI.
 
 If the section title and the table title are identical or the `@UI.headerInfo` annotation is not given, the table title will not be displayed. Also if the table is the only content in a subsection and has a title, the subsections title will not be displayed.
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-#### Action Overload in Object Page Tables
+### Action Overload in Object Page Tables
 
 *Search term:* `#ActionOverload`
 
-:bulb: Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
+> [!WARNING]  
+> Only available with the latest [SAP BTP or SAP S/4HANA Cloud, public edition release](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-cloud) and for SAP S/4HANA, on-premise edition or SAP S/4HANA Cloud, private edition, from [release 2023](https://github.com/SAP-samples/abap-platform-fiori-feature-showcase/tree/ABAP-platform-2023) onwards.
 
 <img src="https://raw.githubusercontent.com/SAP-samples/abap-platform-fiori-feature-showcase/main/Images/Guide/action_overload.jpg" title="Action Overload" />
 
-Action overload means to add an action bound to a higher level entity (parent), to the object page list table of a child entity. The action is defined in the parent behaviour definition, and the UI annotation to add the action is defined in the child CDS view or metadata extension. 
+Action overload means to add an action bound to another entity, to the object page list table of a child entity. The action is defined in the behaviour definition, and the UI annotation to add the action is defined in the other entity's CDS view or metadata extension. 
 
 The example given here, is an action button displayed at the Child entity table in section Child Entity (1..n)(#OPTable), that calls a Root action to create a new Child instance.
 
-> :information_source: Source: Behaviour Definition **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Behaviour Definition **/DMO/FSA_C_RootTP**
 
 ```
 define behavior for /DMO/FSA_C_RootTP alias Root
@@ -4412,7 +5515,8 @@ define behavior for /DMO/FSA_C_RootTP alias Root
 }
 ```
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChildTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChildTP**
 
 ```
 // Search Term #ActionOverload
@@ -4426,11 +5530,9 @@ define behavior for /DMO/FSA_C_RootTP alias Root
 StringProperty;
 ```
 
-:arrow_up_small: [Back to Content](#content)
-
 ---
 
-### Chart
+## Chart
 
 *Search term:* `#ChartSection`
 
@@ -4439,7 +5541,8 @@ As ***aggregation is not yet available for V4 services***, which this app is bas
 
 First the entity needs `@Aggregation.default` annotations, which defines which aggregation methods are supported. This can only be done on views that are not transactional.
 
-> :information_source: Source: CDS View **/DMO/FSA_I_Chart**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_I_Chart**
 
 ```
 define view entity /DMO/FSA_I_Chart
@@ -4468,7 +5571,8 @@ After that the `@UI.chart` can be defined. Please note, that the attribute `meas
 
 The added actions to the attribute `actions` are shown in the chart toolbar.
 
-> :information_source: Source: CDS View **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: CDS View **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ChartSection
@@ -4500,9 +5604,11 @@ The added actions to the attribute `actions` are shown in the chart toolbar.
 ]
 ```
 
-Lastly the chart needs to be added to the `@UI.facet` annotation. ***This section is commented out in the Feature Showcase App as Aggregation annotations are still not yet available in V4 services***
+Lastly the chart needs to be added to the `@UI.facet` annotation. 
+:warning: This section is commented out in the Feature Showcase App as Aggregation annotations are still not yet available in V4 services
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_RootTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_RootTP**
 
 ```
 // Search term #ChartSection
@@ -4519,7 +5625,8 @@ Lastly the chart needs to be added to the `@UI.facet` annotation. ***This sectio
 
 For semantic coloring of a dimension, the dimension property "CriticalityCode" is annotated with `@UI.valueCriticality`, where possible values of the property are matched against a criticality.
 
-> :information_source: Source: Metadata Extension **/DMO/FSA_C_ChartTP**
+> [!NOTE] 
+> Source: Metadata Extension **/DMO/FSA_C_ChartTP**
 
 ```
 // Search Term #ChartSection
@@ -4541,10 +5648,3 @@ CriticalityCode;
 ```
 
 More Information: [ABAP RESTful Application Programming Model: Visualizing Data with Charts](https://help.sap.com/docs/btp/sap-abap-restful-application-programming-model/visualizing-data-with-charts)
-
-:arrow_up_small: [Back to Content](#content)
-
----
-
-## License
-Copyright (c) 2022 - 2023 SAP SE or an SAP affiliate company. All rights reserved. This project is licensed under the SAP Sample Code License except as noted otherwise in the [LICENSE](../blob/main/LICENSES/Apache-2.0.txt) file.
